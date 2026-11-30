@@ -2,3 +2,5 @@
 *.bak
 *.sql
 *.zip
+.DS_Store
+.fuse_hidden*
