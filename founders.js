@@ -57,7 +57,7 @@ async function startFoundersEditor() {
     if (file.size > 5 * 1024 * 1024) return say('Photos must be smaller than 5 MB.');
     say('Uploading photo…');
     const path = `founders/${Date.now()}-${file.name.replace(/[^\w.\-]+/g, '_')}`;
-    const up = await db.storage.from('site-images').upload(path, file, { contentType: file.type, upsert: true });
+    const up = await db.storage.from('site-images').upload(path, file, { contentType: file.type, upsert: false });
     if (up.error) return say(friendly(up.error));
     v.people[Number(inp.dataset.photo)].photo = db.storage.from('site-images').getPublicUrl(path).data.publicUrl;
     draw(); say('Photo added. Click Save to publish it.');
