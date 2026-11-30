@@ -39,7 +39,7 @@ function objectivePicker(host, course, initialText) {
     const groups = {};
     shown.forEach(o => { const g = o.subject + (o.topic ? ' · ' + o.topic : ''); (groups[g] = groups[g] || []).push(o); });
     const keep = $('o').value;
-    $('o').innerHTML = '<option value="">Choose an objective…</option>' + Object.entries(groups).map(([g, os]) => `<optgroup label="${esc(g)}">${os.map(o => `<option value="${o.id}"${String(o.id) === keep ? ' selected' : ''}>${esc(o.text)}</option>`).join('')}</optgroup>`).join('') + '<option value="own">✏️ Write my own objective…</option>';
+    $('o').innerHTML = '<option value="">Choose an objective…</option>' + Object.entries(groups).map(([g, os]) => `<optgroup label="${esc(g)}">${os.map(o => `<option value="${o.id}"${String(o.id) === keep ? ' selected' : ''}>${esc(o.text)}</option>`).join('')}</optgroup>`).join('') + '<option value="own">Write my own objective…</option>';
     $('info').textContent = shown.length ? `${shown.length} objectives` : 'No objectives in the list for this choice yet. Write your own, or ask the admin to import them.';
     if (initialText) { const m = list.find(o => o.text === initialText); if (m) $('o').value = String(m.id); else { $('o').value = 'own'; $('own').hidden = false; $('own').value = initialText; } initialText = null; }
   }

@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="style.css?v=182">
   <link rel="stylesheet" href="app.css?v=172">
   <link rel="stylesheet" href="rtl.css?v=171">
-  <script src="i18n.js?v=204"></script>
+  <script src="i18n.js?v=205"></script>
   <style>
     .me-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:22px;border-radius:18px;background:#F4F0FB;border:1px solid #E3DAF3}
     .me-head .initials.big{width:72px;height:72px;font-size:1.6rem;background-size:cover;background-position:center}
@@ -66,19 +66,19 @@
           <div class="me-bar"><i id="me-pct" style="width:0"></i></div><span class="meta" id="me-pct-t"></span></div>
         <a class="btn btn-white" href="teacher-settings.html">⚙️ Settings</a>
       </section>
-      <div class="me-sec"><h2 class="dash-h">👩‍🏫 My teaching</h2><div class="me-tiles">
+      <div class="me-sec"><h2 class="dash-h">My teaching</h2><div class="me-tiles">
         <a class="me-tile" id="me-t-prof" href="teacher-settings.html#tprofile-form"><span class="ic">👤</span><b>My teacher profile</b><span class="meta">Photo, intro video, experience: what families see</span></a>
         <a class="me-tile" id="me-t-ver" href="teacher-settings.html#verify-box"><span class="ic">✅</span><b>Get verified</b><span class="meta">Upload your documents</span></a>
         <a class="me-tile" href="teacher-resources.html"><span class="ic">📚</span><b>My resources</b><span class="meta">Your files, links and videos</span></a>
         <a class="me-tile" href="teacher-settings.html#mentor-form"><span class="ic">🙋</span><b>1:1 sessions</b><span class="meta">Offer mentor sessions to families</span></a>
       </div></div>
-      <div class="me-sec"><h2 class="dash-h">🌱 Learn and grow</h2><div class="me-tiles">
+      <div class="me-sec"><h2 class="dash-h">Learn and grow</h2><div class="me-tiles">
         <a class="me-tile" href="teacher-hub.html"><span class="ic">🔔</span><b>My workshops</b><span class="meta">Beyond the Bell</span></a>
         <a class="me-tile" href="teacher-hub.html#hub-done"><span class="ic">🏅</span><b>My certificates</b><span class="meta">Workshops you finished</span></a>
         <a class="me-tile" href="revision.html"><span class="ic">📖</span><b>Revision Hub</b><span class="meta">Ready-made revision</span></a>
         <a class="me-tile" href="curriculum.html"><span class="ic">🗺️</span><b>Curriculum guide</b><span class="meta">Objectives by grade</span></a>
       </div></div>
-      <div class="me-sec"><h2 class="dash-h">☕ Connect</h2><div class="me-tiles">
+      <div class="me-sec"><h2 class="dash-h">Connect</h2><div class="me-tiles">
         <a class="me-tile" href="teacher-cafe.html"><span class="ic">☕</span><b>Teacher Café</b><span class="meta">Chat with other teachers</span></a>
         <a class="me-tile" href="teacher-connect.html"><span class="ic">🤝</span><b>Coffee &amp; Connections</b><span class="meta">Meet teachers, join meetups</span></a>
         <a class="me-tile" href="community.html"><span class="ic">🌍</span><b>Community</b><span class="meta">The Think Nest community</span></a>
@@ -110,9 +110,9 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="supabase-config.js?v=172"></script>
   <script src="app.js?v=190"></script>
-  <script src="nav.js?v=202"></script>
+  <script src="nav.js?v=203"></script>
   <script src="notify.js?v=172" defer></script>
-  <script src="teacher.js?v=204"></script>
+  <script src="teacher.js?v=205"></script>
   <script>initTeacher().then(async ({ user, profile: p }) => {
     const nm = p.full_name || 'Teacher'; document.getElementById('me-nm').textContent = nm;
     document.getElementById('me-line').textContent = [p.subject, p.school].filter(Boolean).join(' · ') || 'Teacher';
@@ -120,11 +120,11 @@
     const parts = [p.bio, p.education_degree, p.experience_years, p.photo_url, p.intro_video_url, p.subject];
     const done = parts.filter(x => x != null && String(x).trim() !== '').length, pct = Math.round(done / parts.length * 100);
     document.getElementById('me-pct').style.width = pct + '%';
-    document.getElementById('me-pct-t').textContent = pct === 100 ? '✅ Your profile is complete' : 'Profile ' + pct + '% complete. Finish it so families can choose you.';
+    document.getElementById('me-pct-t').textContent = pct === 100 ? 'Your profile is complete' : 'Profile ' + pct + '% complete. Finish it so families can choose you.';
     if (pct < 100) document.getElementById('me-t-prof').classList.add('warn');
     try { const { data: me } = await db.from('profiles').select('verified_at').eq('id', user.id).maybeSingle();
       const t = document.getElementById('me-t-ver');
-      if (me && me.verified_at) { t.querySelector('b').textContent = 'Verified teacher'; t.querySelector('.meta').textContent = '✅ Your documents are approved'; } else t.classList.add('warn'); } catch (_) {}
+      if (me && me.verified_at) { t.querySelector('b').textContent = 'Verified teacher'; t.querySelector('.meta').textContent = 'Your documents are approved'; } else t.classList.add('warn'); } catch (_) {}
   });</script>
   <script src="aichat.js?v=3" defer></script>
 </body>

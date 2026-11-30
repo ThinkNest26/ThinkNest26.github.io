@@ -178,7 +178,7 @@ async function copyLessonDialog(l, c) {
   const { data: cs } = await db.from('courses').select('id, title, published').eq('teacher_id', session.user.id).order('title');
   let d = document.getElementById('copy-lesson-dlg');
   if (!d) { d = document.createElement('dialog'); d.id = 'copy-lesson-dlg'; d.className = 'dlg'; document.body.appendChild(d); }
-  d.innerHTML = `<form class="auth-form" style="display:grid;gap:12px;min-width:min(460px,88vw)"><h2 style="margin:0">📄 Copy “${esc(l.title)}”</h2>
+  d.innerHTML = `<form class="auth-form" style="display:grid;gap:12px;min-width:min(460px,88vw)"><h2 style="margin:0">Copy “${esc(l.title)}”</h2>
     <p class="meta" style="margin:0">The copy includes everything in the lesson: worksheets, quizzes and their answers. It’s added at the end of the course as a draft, so you can check it before students see it.</p>
     <label>Copy to <select name="to">${(cs || []).map(x => `<option value="${x.id}" ${x.id === c.id ? 'selected' : ''}>${esc(x.title)}${x.id === c.id ? ' (this course)' : ''}${x.published === false ? ' · draft' : ''}</option>`).join('')}</select></label>
     <label class="cl-for">For which class? (optional) <select name="forg"><option value="">I’ll choose later</option></select></label>
@@ -198,11 +198,11 @@ async function copyLessonDialog(l, c) {
       const gid = Number(f.forg.value || 0), g = cgs.find(x => x.id === gid);
       if (g) {
         const { data: nl } = await db.from('lessons').select('*').eq('course_id', c.id).order('id', { ascending: false }).limit(1).maybeSingle();
-        if (nl && nl.id !== l.id) { await db.from('lessons').update({ title: (l.title + ' · ' + g.slot).slice(0, 200) }).eq('id', nl.id); d.close(); say('✅ Copied for ' + g.slot + '. Now choose when that class gets it.'); if (window.tnReloadLessons) await window.tnReloadLessons(); if (window.tnPublishToClasses) return window.tnPublishToClasses(Object.assign({}, nl, { title: (l.title + ' · ' + g.slot).slice(0, 200) }), gid); setTimeout(() => location.reload(), 900); return; }
+        if (nl && nl.id !== l.id) { await db.from('lessons').update({ title: (l.title + ' · ' + g.slot).slice(0, 200) }).eq('id', nl.id); d.close(); say('Copied for ' + g.slot + '. Now choose when that class gets it.'); if (window.tnReloadLessons) await window.tnReloadLessons(); if (window.tnPublishToClasses) return window.tnPublishToClasses(Object.assign({}, nl, { title: (l.title + ' · ' + g.slot).slice(0, 200) }), gid); setTimeout(() => location.reload(), 900); return; }
       }
-      say('✅ Copied. The copy is at the end of the list, as a draft.'); setTimeout(() => location.reload(), 600);
+      say('Copied. The copy is at the end of the list, as a draft.'); setTimeout(() => location.reload(), 600);
     }
-    else { say('✅ Copied. Opening that course…'); setTimeout(() => { location.href = 'teacher-course.html?id=' + to; }, 700); }
+    else { say('Copied. Opening that course…'); setTimeout(() => { location.href = 'teacher-course.html?id=' + to; }, 700); }
   };
   d.showModal();
 }
@@ -224,9 +224,9 @@ async function courseReportsTab(c) {
   const { data: gs } = await db.from('study_groups').select('id, name, slot').eq('course_id', c.id).eq('kind', 'class').order('name');
   const endTerm = ('End-of-course report: ' + c.title + ' (' + new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) + ')').slice(0, 80);
   host.innerHTML = (gs || []).length ? `<p class="meta">Write and share report cards for the students in each group. Parents see them in their child’s Reports.</p>
-    <div class="hub-list">${gs.map(g => `<div class="hub-row"><span class="hub-ic">📝</span><div><b>${esc(g.name)}</b><span class="meta">${esc(g.slot || '')}</span></div><span></span><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-red" href="group.html?id=${g.id}&rterm=${encodeURIComponent(endTerm)}#t-rc">🎓 End-of-course reports</a><a class="btn btn-white outline" href="group.html?id=${g.id}#t-rc">Open report cards</a></span></div>`).join('')}</div>
-    <p class="meta" style="margin-top:10px">🎓 <b>End-of-course reports</b> fill in each student’s course progress, attendance, scores by learning objective and certificate automatically. Add effort, behaviour and a comment (✨ Suggest a comment helps), then share them with students and parents.</p>`
-    : '<div class="empty-box"><p>📝 Report cards appear here once students have a confirmed place, as they are written for each group of the course.</p></div>';
+    <div class="hub-list">${gs.map(g => `<div class="hub-row"><span class="hub-ic">📝</span><div><b>${esc(g.name)}</b><span class="meta">${esc(g.slot || '')}</span></div><span></span><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-red" href="group.html?id=${g.id}&rterm=${encodeURIComponent(endTerm)}#t-rc">End-of-course reports</a><a class="btn btn-white outline" href="group.html?id=${g.id}#t-rc">Open report cards</a></span></div>`).join('')}</div>
+    <p class="meta" style="margin-top:10px"><b>End-of-course reports</b> fill in each student’s course progress, attendance, scores by learning objective and certificate automatically. Add effort, behaviour and a comment (Suggest a comment helps), then share them with students and parents.</p>`
+    : '<div class="empty-box"><p>Report cards appear here once students have a confirmed place, as they are written for each group of the course.</p></div>';
 }
 
 // After "Duplicate": copy the course details (description, demo video, timings…) into the copy too,
@@ -295,8 +295,8 @@ async function publishCourse(c, p, on) {
       dlg.innerHTML = `<form method="dialog" style="max-width:460px"><h2 style="margin-top:0">Almost ready to publish</h2><p>Before publishing “${esc(c.title)}”, please add:</p>
         <ul>${gaps.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
         <div class="row" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
-          ${det ? '<button type="button" class="btn btn-red" data-go="details">✏️ Add the course details</button>' : ''}
-          ${prof ? '<a class="btn btn-white outline" href="teacher-settings.html#tprofile-form">👤 Complete my teacher profile</a>' : ''}
+          ${det ? '<button type="button" class="btn btn-red" data-go="details">Add the course details</button>' : ''}
+          ${prof ? '<a class="btn btn-white outline" href="teacher-settings.html#tprofile-form">Complete my teacher profile</a>' : ''}
           <button class="btn btn-white outline" value="close">Not now</button></div></form>`;
       dlg.querySelector('[data-go="details"]')?.addEventListener('click', () => { dlg.close(); const ed = document.getElementById('edit-course') || document.querySelector(`[data-edit="${c.id}"]`); if (!ed) { location.href = 'teacher-course.html?id=' + c.id; return; } if (ed) { ed.click(); setTimeout(() => { const m = document.querySelector('#course-form .ci-more'); if (m) { m.open = true; m.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 150); } });
       dlg.showModal();
@@ -305,7 +305,7 @@ async function publishCourse(c, p, on) {
   } else if (!confirm('Unpublish “' + c.title + '”? It will be hidden from students until you publish it again. Students already registered keep their place.')) return false;
   const { error } = await db.from('courses').update({ published: on }).eq('id', c.id);
   if (error) { say(/published/.test(error.message || '') ? 'Please run the latest database update (Batch 3) first.' : friendly(error)); return false; }
-  say(on ? '🎉 Published! Students can now find and register for it.' : 'Unpublished. It’s now a draft.');
+  say(on ? 'Published! Students can now find and register for it.' : 'Unpublished. It’s now a draft.');
   return true;
 }
 function teacherProfileReady(p) { return !!(p && String(p.bio || '').trim() && String(p.education_degree || '').trim() && p.experience_years != null && p.experience_years !== '' && String(p.photo_url || '').trim() && String(p.intro_video_url || '').trim()); }
@@ -343,7 +343,7 @@ function coursePicturePicker(f) {
   box.innerHTML = `<style>.cpic{grid-column:1/-1;margin:6px 0 10px}.cpic b{display:block;margin:0 0 6px}.cpic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.cpic-grid button{padding:0;border:3px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:#eee;aspect-ratio:16/9}.cpic-grid button img{width:100%;height:100%;object-fit:cover;display:block}.cpic-grid button[aria-pressed=true]{border-color:#F27A6F}.cpic-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}.cpic-prev{width:120px;aspect-ratio:16/9;border-radius:10px;object-fit:cover;background:#eee}</style>
     <b>Course picture</b><p class="meta" style="margin:0 0 8px">Choose a picture, or upload your own. Students see it on the course card.</p>
     <div class="cpic-grid" role="group" aria-label="Choose a course picture">${all.map((u, i) => `<button type="button" data-cpic="${i}" aria-pressed="false" aria-label="Picture ${i + 1}"><img src="${u}" alt="" loading="lazy"></button>`).join('')}</div>
-    <div class="cpic-row"><img class="cpic-prev" alt="Chosen picture" hidden><label class="pill pill-soft" style="cursor:pointer">📤 Upload my own picture<input type="file" accept="image/png,image/jpeg,image/webp" hidden data-cpic-file></label><button type="button" class="link-btn" data-cpic-clear>Use the automatic picture</button><span class="meta" data-cpic-msg></span></div>`;
+    <div class="cpic-row"><img class="cpic-prev" alt="Chosen picture" hidden><label class="pill pill-soft" style="cursor:pointer">Upload my own picture<input type="file" accept="image/png,image/jpeg,image/webp" hidden data-cpic-file></label><button type="button" class="link-btn" data-cpic-clear>Use the automatic picture</button><span class="meta" data-cpic-msg></span></div>`;
   const lab = inp.closest('label'); (lab || inp).after(box);
   if (lab) { lab.firstChild.textContent = 'Or paste a picture link '; }
   const prev = box.querySelector('.cpic-prev'), msg = box.querySelector('[data-cpic-msg]');
@@ -366,7 +366,7 @@ function coursePicturePicker(f) {
       const path = `${session.user.id}/${Date.now()}-${file.name.replace(/[^\w.\-]+/g, '_')}`;
       const up = await db.storage.from('course-images').upload(path, file, { contentType: file.type, upsert: false });
       if (up.error) { msg.textContent = /bucket|not found/i.test(up.error.message || '') ? 'Uploading needs a Supabase update first (course_images.sql).' : '⚠️ ' + (up.error.message || 'Upload failed'); return; }
-      inp.value = db.storage.from('course-images').getPublicUrl(path).data.publicUrl; msg.textContent = '✅ Uploaded'; sync();
+      inp.value = db.storage.from('course-images').getPublicUrl(path).data.publicUrl; msg.textContent = 'Uploaded'; sync();
     } catch (x) { msg.textContent = '⚠️ Upload failed. Please try again.'; }
   });
   sync();
@@ -412,7 +412,7 @@ function courseDialog(onSaved) {
     } catch (x) { res = { error: x }; }
     if (sb) { sb.disabled = false; sb.textContent = sbText; }
     if (res.error) return showError(err, '⚠️ The course couldn’t be saved: ' + (res.error.message || friendly(res.error)));
-    dlg.close(); say(editing ? 'Course saved.' : '🎉 Course created and published! Students can now find it.'); onSaved(res.data);
+    dlg.close(); say(editing ? 'Course saved.' : 'Course created and published! Students can now find it.'); onSaved(res.data);
   });
   return {
     open(course, me) {
@@ -433,7 +433,7 @@ function courseDialog(onSaved) {
 async function startTeacherDashboard() {
   const { user, profile } = await initTeacher();
   const hr = new Date().getHours(), first = (profile.full_name || '').split(' ')[0];
-  document.getElementById('me-name').textContent = (hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + (first ? ', ' + first : '') + ' 👋';
+  document.getElementById('me-name').textContent = (hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + (first ? ', ' + first : '') + '';
   document.getElementById('me-sub').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · here’s what needs you today';
   const { data: courses } = await db.from('courses').select('*').eq('teacher_id', user.id).order('title');
   const cs = courses || [], ids = cs.map(c => c.id), titleOf = id => (cs.find(c => c.id === id) || {}).title || 'your course';
@@ -476,10 +476,10 @@ async function startTeacherDashboard() {
   const n = list[0], box = document.getElementById('td-next-box');
   if (n) {
     const live = new Date(n.starts_at) - Date.now() < 15 * 60e3;
-    box.innerHTML = `<div class="td-next ${live ? 'live' : ''}"><div><span class="meta">${live ? '🔴 Live now or very soon' : '🎥 Your next live class'}</span><h2>${esc(n.title || titleOf(n.course_id))}</h2>
+    box.innerHTML = `<div class="td-next ${live ? 'live' : ''}"><div><span class="meta">${live ? 'Live now or very soon' : 'Your next live class'}</span><h2>${esc(n.title || titleOf(n.course_id))}</h2>
       <span class="meta">${esc(n.courses ? n.courses.title : '')} · ${esc(when(n.starts_at))}</span></div>
       ${n.meeting_link ? `<a class="btn btn-red" href="${esc(n.meeting_link)}" target="_blank" rel="noopener">${live ? '▶ Start class' : 'Open class link'}</a>` : `<a class="btn btn-white outline" href="teacher-calendar.html">Add the class link</a>`}</div>`;
-  } else box.innerHTML = `<div class="td-next"><div><span class="meta">🎥 Live classes</span><h2>No live class coming up</h2><span class="meta">Schedule your next class so students get a reminder.</span></div><a class="btn btn-white outline" href="teacher-calendar.html">Schedule a class</a></div>`;
+  } else box.innerHTML = `<div class="td-next"><div><span class="meta">Live classes</span><h2>No live class coming up</h2><span class="meta">Schedule your next class so students get a reminder.</span></div><a class="btn btn-white outline" href="teacher-calendar.html">Schedule a class</a></div>`;
   document.getElementById('events').innerHTML = list.length ? list.map(s => {
     const [rel, live] = relative(s.starts_at);
     return `<article class="event"><div><h4>${esc(s.title)}</h4><span class="meta">${esc(s.courses ? s.courses.title : '')}</span><span class="when">${esc(when(s.starts_at))}</span></div>
@@ -515,7 +515,7 @@ async function startTeacherDashboard() {
 function drawTodo(todo) {
   const box = document.getElementById('td-todo'); if (!box) return;
   box.innerHTML = todo.length ? todo.map(x => `<a class="td-row" href="${x.href}"><span class="td-ic" aria-hidden="true">${x.ic}</span><span><b>${esc(x.t)}</b><span class="meta">${esc(x.sub || '')}</span></span><span class="td-go">${esc(x.go)} →</span></a>`).join('')
-    : '<p class="td-done">🎉 Nothing waiting for you right now. Enjoy your day!</p>';
+    : '<p class="td-done">Nothing waiting for you right now. Enjoy your day!</p>';
 }
 
 // ---------- My courses ----------
@@ -533,16 +533,16 @@ async function startTeacherCourses() {
     const card = c => `<article class="learn">
         <img src="${tImg(c)}" alt="">
         <div class="learn-body">
-          <span class="meta">${c.published === false ? '📝 Draft · ' : ''}${esc(c.category || '')}${c.weeks ? ' · ' + c.weeks + ' weeks' : ''} · ${(c.enrollments && c.enrollments[0] ? c.enrollments[0].count : 0)} students</span>
+          <span class="meta">${c.published === false ? 'Draft · ' : ''}${esc(c.category || '')}${c.weeks ? ' · ' + c.weeks + ' weeks' : ''} · ${(c.enrollments && c.enrollments[0] ? c.enrollments[0].count : 0)} students</span>
           <h4>${esc(c.title)}</h4><p class="desc">${esc(c.description || '')}</p>
-          ${waiting[c.id] ? `<a class="tag tag-now" href="teacher-course.html?id=${c.id}#t-reqs">📝 ${waiting[c.id]} registration${waiting[c.id] === 1 ? '' : 's'} to answer</a>` : ''}
-          <div class="row tc-actions"><button class="pill pill-soft" data-edit="${c.id}">Edit details</button><button class="pill pill-soft" data-dup="${c.id}" title="Copy this course with all its lessons and resources">📄 Duplicate</button>${c.published === false ? `<button class="pill pill-live" data-pub="${c.id}">🚀 Publish</button>` : ''}<a class="pill pill-live" href="teacher-course.html?id=${c.id}">Open</a></div>
-          <button type="button" class="link-btn danger" data-del="${c.id}" style="margin-top:8px">🗑️ Delete course</button>
+          ${waiting[c.id] ? `<a class="tag tag-now" href="teacher-course.html?id=${c.id}#t-reqs">${waiting[c.id]} registration${waiting[c.id] === 1 ? '' : 's'} to answer</a>` : ''}
+          <div class="row tc-actions"><button class="pill pill-soft" data-edit="${c.id}">Edit details</button><button class="pill pill-soft" data-dup="${c.id}" title="Copy this course with all its lessons and resources">Duplicate</button>${c.published === false ? `<button class="pill pill-live" data-pub="${c.id}">Publish</button>` : ''}<a class="pill pill-live" href="teacher-course.html?id=${c.id}">Open</a></div>
+          <button type="button" class="link-btn danger" data-del="${c.id}" style="margin-top:8px">Delete course</button>
         </div></article>`;
     const drafts = courses.filter(c => c.published === false), live = courses.filter(c => c.published !== false);
     list.innerHTML = courses.length
-      ? (drafts.length ? `<h2 class="dash-h tc-h">📝 Drafts <span class="count">${drafts.length}</span></h2><p class="hint tc-h">Only you can see drafts. Add the details and lessons, then press Publish.</p>${drafts.map(card).join('')}` : '')
-        + (live.length ? `<h2 class="dash-h tc-h">✅ Published <span class="count">${live.length}</span></h2>${live.map(card).join('')}` : '')
+      ? (drafts.length ? `<h2 class="dash-h tc-h">Drafts <span class="count">${drafts.length}</span></h2><p class="hint tc-h">Only you can see drafts. Add the details and lessons, then press Publish.</p>${drafts.map(card).join('')}` : '')
+        + (live.length ? `<h2 class="dash-h tc-h">Published <span class="count">${live.length}</span></h2>${live.map(card).join('')}` : '')
       : '<div class="empty-box"><p>You haven’t created any courses yet.</p></div>';
     try {
       const { data: old } = await db.from('study_groups').select('id').eq('owner_id', user.id).eq('kind', 'class').is('course_id', null).limit(1);
@@ -567,7 +567,7 @@ async function startTeacherCourses() {
       } else if (!confirm(`Delete “${c.title}”? Its lessons, live classes and recordings will be deleted too. This can’t be undone.`)) return;
       dl.disabled = true; dl.textContent = 'Deleting…';
       const { error } = await db.from('courses').delete().eq('id', c.id);
-      if (error) { dl.disabled = false; dl.textContent = '🗑️ Delete course'; return say(friendly(error)); }
+      if (error) { dl.disabled = false; dl.textContent = 'Delete course'; return say(friendly(error)); }
       say('Deleted “' + c.title + '”.'); return load();
     }
     const du = e.target.closest('[data-dup]');
@@ -577,7 +577,7 @@ async function startTeacherCourses() {
       if (name === null) return;
       du.disabled = true; du.textContent = 'Copying…';
       const { data: nid, error } = await db.rpc('duplicate_course', { cid: src.id, new_title: name.trim() || src.title + ' (copy)' });
-      if (error) { du.disabled = false; du.textContent = '📄 Duplicate'; return say(/duplicate_course/.test(error.message || '') ? 'Please run the latest database update (Batch 3 Part B) first.' : friendly(error)); }
+      if (error) { du.disabled = false; du.textContent = 'Duplicate'; return say(/duplicate_course/.test(error.message || '') ? 'Please run the latest database update (Batch 3 Part B) first.' : friendly(error)); }
       await fillCopiedCourse(src.id, nid); say('Copied! Change the dates and times, then publish it when it’s ready.'); location.href = 'teacher-course.html?id=' + nid;
     }
   });
@@ -598,8 +598,8 @@ async function startTeacherCourse() {
     document.title = c.title + ' – Think Nest';
     const cur = { british: 'British Curriculum', ib: 'IB', american: 'American Curriculum', all: 'All curricula' }[c.curriculum] || '';
     hero.innerHTML = `<img src="${tImg(c)}" alt=""><div><span class="meta">${esc([cur, c.grade === 'all' ? 'All grades' : c.grade, c.subject].filter(Boolean).join(' · ') || 'Set the curriculum, grade and subject in Edit details')}</span><span class="meta">${esc(c.category || '')}${c.weeks ? ' · ' + c.weeks + ' weeks' : ''} · ${esc(c.level || '')}</span>
-      <h1>${esc(c.title)} ${c.published === false ? '<span class="tag">📝 Draft</span>' : c.published === true ? '<span class="tag tag-now">✅ Published</span>' : ''}</h1><p>${esc(c.description || '')}</p>
-      <div class="row start">${c.published === false ? '<button class="pill pill-live big" id="pub-course">🚀 Publish</button>' : c.published === true ? '<button class="pill pill-soft big" id="pub-course">Unpublish</button>' : ''}<button class="pill pill-soft big" id="edit-course">Edit details</button>${c.published !== false ? '<button class="pill pill-live big" id="att-course">📋 Attendance</button>' : ''}<a class="pill pill-soft big" href="course-details.html?id=${c.id}" target="_blank" rel="noopener">👀 Preview as a parent</a><button class="pill pill-soft big" id="dup-course">📄 Duplicate</button><button class="pill pill-soft big danger" id="del-course">Delete course</button></div></div>`;
+      <h1>${esc(c.title)} ${c.published === false ? '<span class="tag">Draft</span>' : c.published === true ? '<span class="tag tag-now">Published</span>' : ''}</h1><p>${esc(c.description || '')}</p>
+      <div class="row start">${c.published === false ? '<button class="pill pill-live big" id="pub-course">Publish</button>' : c.published === true ? '<button class="pill pill-soft big" id="pub-course">Unpublish</button>' : ''}<button class="pill pill-soft big" id="edit-course">Edit details</button>${c.published !== false ? '<button class="pill pill-live big" id="att-course">Attendance</button>' : ''}<a class="pill pill-soft big" href="course-details.html?id=${c.id}" target="_blank" rel="noopener">Preview as a parent</a><button class="pill pill-soft big" id="dup-course">Duplicate</button><button class="pill pill-soft big danger" id="del-course">Delete course</button></div></div>`;
     document.getElementById('edit-course').addEventListener('click', () => dlg.open(c, { id: user.id, full_name: profile.full_name }));
     if (location.hash === '#edit') { history.replaceState(null, '', location.pathname + location.search); setTimeout(() => { dlg.open(c, { id: user.id, full_name: profile.full_name }); const m = document.querySelector('#course-form .ci-more'); if (m) { m.open = true; const sc = document.querySelector('[name=class_schedule]'); if (sc) sc.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 300); }
     const db2 = document.getElementById('dup-course');
@@ -607,8 +607,8 @@ async function startTeacherCourse() {
       if (!confirm('Make a copy of “' + c.title + '”?\n\nThe copy has all the lessons, worksheets, quizzes and answer keys, but no students, no dates and no recordings. It is saved as a draft, with every lesson as a draft, so you can update it for the new year and publish when ready.')) return;
       db2.disabled = true; db2.textContent = 'Copying…';
       const { data, error } = await db.rpc('duplicate_course', { cid: c.id });
-      if (error) { db2.disabled = false; db2.textContent = '📄 Duplicate'; return say(/function|schema cache/i.test(error.message || '') ? 'Please run the latest Supabase update (duplicate_course.sql) first.' : friendly(error)); }
-      await fillCopiedCourse(c.id, data); say('✅ Copy made. Opening it now…'); setTimeout(() => { location.href = 'teacher-course.html?id=' + data; }, 700);
+      if (error) { db2.disabled = false; db2.textContent = 'Duplicate'; return say(/function|schema cache/i.test(error.message || '') ? 'Please run the latest Supabase update (duplicate_course.sql) first.' : friendly(error)); }
+      await fillCopiedCourse(c.id, data); say('Copy made. Opening it now…'); setTimeout(() => { location.href = 'teacher-course.html?id=' + data; }, 700);
     });
     const ab = document.getElementById('att-course');
     if (ab) ab.addEventListener('click', () => { const at = document.querySelector('[data-tab="t-att"]'); if (at) { at.hidden = false; at.click(); at.scrollIntoView({ behavior: 'smooth', block: 'center' }); } });
@@ -647,12 +647,12 @@ async function startTeacherCourse() {
       + (gs.length ? gs.map(g => `<article class="panel cgroup">
           <div class="cgroup-top"><span class="group-ic cls">👥</span><div><b>${esc(g.slot || 'All students')}</b><span class="meta">${g.members} student${g.members === 1 ? '' : 's'}</span></div></div>
           <div class="class-links">
-            <a class="pill pill-live" href="group.html?id=${g.id}">📣 Community</a>
-            <button type="button" class="pill pill-live" data-gatt="${g.id}" data-name="${esc(g.name)}">📋 Attendance</button>
-            <a class="pill pill-soft" href="group.html?id=${g.id}#t-res">📚 Resources</a>
-            <a class="pill pill-soft" href="group.html?id=${g.id}#t-mem">👥 Students &amp; ⭐ stars</a>
-            <a class="pill pill-soft" href="group.html?id=${g.id}#t-rc">📝 Report cards</a>
-            <button type="button" class="pill pill-soft" data-sched="${g.id}" data-slot="${esc(g.slot || '')}" data-name="${esc(g.name)}">📅 Schedule live classes</button>
+            <a class="pill pill-live" href="group.html?id=${g.id}">Community</a>
+            <button type="button" class="pill pill-live" data-gatt="${g.id}" data-name="${esc(g.name)}">Attendance</button>
+            <a class="pill pill-soft" href="group.html?id=${g.id}#t-res">Resources</a>
+            <a class="pill pill-soft" href="group.html?id=${g.id}#t-mem">Students &amp; ⭐ stars</a>
+            <a class="pill pill-soft" href="group.html?id=${g.id}#t-rc">Report cards</a>
+            <button type="button" class="pill pill-soft" data-sched="${g.id}" data-slot="${esc(g.slot || '')}" data-name="${esc(g.name)}">Schedule live classes</button>
           </div></article>`).join('')
         : '<p class="empty">The groups appear once the first student has a confirmed place.</p>');
   }
@@ -676,21 +676,21 @@ async function startTeacherCourse() {
     if (wl.length) { try { const { data: en } = await db.from('enrollments').select('time_slot').eq('course_id', id); (en || []).forEach(x => enrN[x.time_slot || ''] = (enrN[x.time_slot || ''] || 0) + 1); } catch (_) {} }
     const capOfSlot = sl => { const v = (c.slot_caps || {})[sl || '']; return v != null && v !== '' ? Number(v) : (c.max_students || null); };
     const n = document.getElementById('reqs-n'); if (n) { n.hidden = !(waiting.length + wl.length); n.textContent = waiting.length + wl.length; }
-    const info = r => { const d = r.details || {}; return `<div class="person-info"><h4>${esc(d.student_name || 'Student')}${d.registered_by_parent ? ' <span class="tag">👪 By parent</span>' : ''}</h4>
+    const info = r => { const d = r.details || {}; return `<div class="person-info"><h4>${esc(d.student_name || 'Student')}${d.registered_by_parent ? ' <span class="tag">By parent</span>' : ''}</h4>
         <span class="meta">${esc([d.student_age ? 'Age ' + d.student_age : '', d.student_grade, d.student_curriculum, d.student_country].filter(Boolean).join(' · '))}</span>
         ${d.student_language ? `<span class="meta">Main language: ${esc(d.student_language)}</span>` : ''}
-        ${r.time_slot ? `<span class="meta">🕒 ${esc(r.time_slot)}</span>` : ''}
+        ${r.time_slot ? `<span class="meta">${esc(r.time_slot)}</span>` : ''}
         <span class="meta">Parent: ${esc([d.parent_name, d.parent_email, d.parent_phone].filter(Boolean).join(', ') || 'not given')}</span>
         ${d.notes ? `<span class="meta">Note: ${esc(d.notes)}</span>` : ''}<span class="meta">Asked ${new Date(r.created_at).toLocaleDateString('en-GB')}</span></div>`; };
-    box.innerHTML = `<h3>Waiting for you <span class="count">${waiting.length}</span></h3>` + (waiting.length > 1 ? '<p class="meta"><label class="remember" style="display:inline-flex"><input type="checkbox" id="rq-all"> Select all</label> <button type="button" class="pill pill-live" id="rq-bulk">✅ Approve selected</button></p>' : '') + (waiting.length ? waiting.map(r => `<article class="panel person" data-rq="${r.id}">${waiting.length > 1 ? `<input type="checkbox" class="rq-pick" value="${r.id}" aria-label="Select" style="width:20px;height:20px;margin-inline-end:8px">` : ''}${info(r)}
-        <div class="person-actions"><button class="pill pill-live" data-rq-ok>✅ Approve</button><button class="pill pill-soft danger" data-rq-no>Decline</button><button type="button" class="link-btn" data-rq-del="${r.id}" title="Remove a duplicate or test request without telling the student">🗑 Remove</button></div></article>`).join('') : '<p class="meta">No requests waiting. 🎉</p>')
-      + (wl.length ? `<h3>📋 Waiting list <span class="count">${wl.length}</span></h3><p class="meta">These children asked for a place when the class time was full. Accept to give them a place, or decline and tell them why.</p>` + wl.map(w => {
+    box.innerHTML = `<h3>Waiting for you <span class="count">${waiting.length}</span></h3>` + (waiting.length > 1 ? '<p class="meta"><label class="remember" style="display:inline-flex"><input type="checkbox" id="rq-all"> Select all</label> <button type="button" class="pill pill-live" id="rq-bulk">Approve selected</button></p>' : '') + (waiting.length ? waiting.map(r => `<article class="panel person" data-rq="${r.id}">${waiting.length > 1 ? `<input type="checkbox" class="rq-pick" value="${r.id}" aria-label="Select" style="width:20px;height:20px;margin-inline-end:8px">` : ''}${info(r)}
+        <div class="person-actions"><button class="pill pill-live" data-rq-ok>Approve</button><button class="pill pill-soft danger" data-rq-no>Decline</button><button type="button" class="link-btn" data-rq-del="${r.id}" title="Remove a duplicate or test request without telling the student">Remove</button></div></article>`).join('') : '<p class="meta">No requests waiting.</p>')
+      + (wl.length ? `<h3>Waiting list <span class="count">${wl.length}</span></h3><p class="meta">These children asked for a place when the class time was full. Accept to give them a place, or decline and tell them why.</p>` + wl.map(w => {
           const place = wl.filter(x => (x.slot || '') === (w.slot || '') && x.created_at <= w.created_at).length, cap = capOfSlot(w.slot), have = enrN[w.slot || ''] || 0, full = cap != null && have >= cap;
           return `<article class="panel person" data-wl="${w.id}" data-full="${full ? have + ' of ' + cap : ''}" data-name="${esc((w.details || {}).student_name || 'this student')}">${info({ details: w.details || {}, time_slot: w.slot, created_at: w.created_at })}
-            <span class="meta">📋 Number ${place} on the waiting list${w.slot ? ' for ' + esc(w.slot) : ''} · ${full ? `class time full (${have} of ${cap})` : 'a place is free now'}</span>
-            <div class="person-actions"><button class="pill pill-live" data-wl-ok>✅ Accept</button><button class="pill pill-soft danger" data-wl-no>Decline</button></div></article>`; }).join('') : '')
+            <span class="meta">Number ${place} on the waiting list${w.slot ? ' for ' + esc(w.slot) : ''} · ${full ? `class time full (${have} of ${cap})` : 'a place is free now'}</span>
+            <div class="person-actions"><button class="pill pill-live" data-wl-ok>Accept</button><button class="pill pill-soft danger" data-wl-no>Decline</button></div></article>`; }).join('') : '')
       + (parent.length ? `<h3>Waiting for a parent to agree <span class="count">${parent.length}</span></h3>` + parent.map(r => `<article class="panel person" data-rq="${r.id}">${info(r)}<div class="person-actions"><button class="link-btn" data-rq-ok>Approve without waiting</button></div></article>`).join('') : '')
-      + (done.length ? `<details class="hubreq-done"><summary>Answered (${done.length})</summary>${done.map(r => `<div class="pending-row"><b>${esc((r.details || {}).student_name || 'Student')}</b><span class="meta">${{ approved: '✅ Approved', declined: '❌ Declined' + (r.decline_reason ? ': ' + esc(r.decline_reason) : ''), cancelled: 'Cancelled by the student' }[r.status] || r.status}${r.status === 'declined' && (r.details || {}).notes ? ' · Note from them: ' + esc(r.details.notes) : ''}</span>${r.status === 'declined' ? `<button type="button" class="pill pill-soft" data-rq-reopen="${r.id}">↩️ Accept after all</button>` : ''}<button type="button" class="link-btn" data-rq-del="${r.id}">🗑 Remove</button></div>`).join('')}</details>` : '');
+      + (done.length ? `<details class="hubreq-done"><summary>Answered (${done.length})</summary>${done.map(r => `<div class="pending-row"><b>${esc((r.details || {}).student_name || 'Student')}</b><span class="meta">${{ approved: 'Approved', declined: 'Declined' + (r.decline_reason ? ': ' + esc(r.decline_reason) : ''), cancelled: 'Cancelled by the student' }[r.status] || r.status}${r.status === 'declined' && (r.details || {}).notes ? ' · Note from them: ' + esc(r.details.notes) : ''}</span>${r.status === 'declined' ? `<button type="button" class="pill pill-soft" data-rq-reopen="${r.id}">↩️ Accept after all</button>` : ''}<button type="button" class="link-btn" data-rq-del="${r.id}">Remove</button></div>`).join('')}</details>` : '');
   }
   loadRequests();
   // keep the registrations up to date: when the page comes back into view, every minute, and when a notification opens this tab
@@ -704,7 +704,7 @@ async function startTeacherCourse() {
       if (!confirm('Approve ' + picks.length + ' student' + (picks.length === 1 ? '' : 's') + '?')) return;
       let ok = 0, full = 0;
       for (const rid of picks) { const { error } = await db.rpc('teacher_decide_request', { rid, ok: true, reason: null }); if (!error) ok++; else if (/COURSE_FULL/.test(error.message || '')) full++; }
-      say('✅ Approved ' + ok + (full ? '. ' + full + ' couldn’t be approved because their class time is full.' : '.')); loadRequests(); loadGroups(); if (typeof loadStudents === 'function') loadStudents(); return;
+      say('Approved ' + ok + (full ? '. ' + full + ' couldn’t be approved because their class time is full.' : '.')); loadRequests(); loadGroups(); if (typeof loadStudents === 'function') loadStudents(); return;
     }
     if (e.target.classList.contains('rq-pick')) return;
     // a student who was declined and asked again: accept them after all
@@ -716,7 +716,7 @@ async function startTeacherCourse() {
       if (e1) { ro.disabled = false; return say(/function|does not exist|schema cache/i.test(e1.message || '') ? 'Please run the latest Supabase update (accept_after_decline.sql) first.' : friendly(e1)); }
       const { error: e2 } = await db.rpc('teacher_decide_request', { rid, ok: true, reason: null });
       if (e2) { loadRequests(); return say(/COURSE_FULL/.test(e2.message || '') ? 'That class time is full, so they can’t be accepted yet. Their request is back under “Waiting for you”.' : friendly(e2)); }
-      say('✅ Accepted. The student has been told.'); loadRequests(); loadGroups(); if (typeof loadStudents === 'function') loadStudents(); return;
+      say('Accepted. The student has been told.'); loadRequests(); loadGroups(); if (typeof loadStudents === 'function') loadStudents(); return;
     }
     const wrow = e.target.closest('[data-wl]');
     if (wrow) {
@@ -728,7 +728,7 @@ async function startTeacherCourse() {
       const { error: we } = await db.rpc('teacher_waitlist_decide', { wid: Number(wrow.dataset.wl), ok: wok, reason: wreason });
       if (we) { bs.forEach(b => b.disabled = false); return say(/function|does not exist|schema cache/i.test(we.message || '') ? 'Please run the latest Supabase update (waiting list) first.' : friendly(we)); }
       if (wok) { try { const { data: cc } = await db.from('courses').select('max_students, slot_caps').eq('id', id).maybeSingle(); if (cc) Object.assign(c, cc); } catch (_) {} }
-      say(wok ? '✅ Accepted. The student and their parent have been told.' : 'Declined. The student and their parent have been told why.');
+      say(wok ? 'Accepted. The student and their parent have been told.' : 'Declined. The student and their parent have been told why.');
       loadRequests(); loadGroups(); if (typeof loadStudents === 'function') loadStudents(); return;
     }
     const del = e.target.closest('[data-rq-del]');
@@ -749,7 +749,7 @@ async function startTeacherCourse() {
     } else if (row.querySelector('[data-rq-ok].link-btn') && !confirm('The parent hasn’t agreed yet. Approve anyway?')) return;
     const { error } = await db.rpc('teacher_decide_request', { rid: Number(row.dataset.rq), ok, reason });
     if (error) return say(/COURSE_FULL/.test(error.message || '') ? 'That class time is full. Raise the maximum in Edit details, or decline with a reason.' : friendly(error));
-    say(ok ? '✅ Approved. The student has been told.' : 'Declined. The student has been told why.');
+    say(ok ? 'Approved. The student has been told.' : 'Declined. The student has been told why.');
     loadRequests(); loadGroups(); if (typeof loadStudents === 'function') loadStudents();
   });
 
@@ -762,12 +762,12 @@ async function startTeacherCourse() {
     groupDates = {};
     try { const { data: gd } = await db.from('lesson_group_dates').select('lesson_id, group_id, publish_at').in('lesson_id', lessons.map(l => l.id)); (gd || []).forEach(r => (groupDates[r.lesson_id] = groupDates[r.lesson_id] || []).push(r)); } catch (_) {}
     document.getElementById('lessons').innerHTML = lessons.length ? lessons.map((l, k) => `<div class="lesson">
-        <b>${String(k + 1).padStart(2, '0')}</b><span class="lesson-title" id="lesson-${l.id}">${esc(l.title)}${(groupDates[l.id] || []).length ? ` <span class="tag">👥 Dates for each group</span>` : lessonState(l) === 'draft' ? ' <span class="tag">📝 Draft</span>' : lessonState(l) === 'later' ? ` <span class="tag">🕒 Publishes ${new Date(l.publish_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</span>` : ''}${lessonObjHtml(l.objective_text)}</span>
-        ${l.video_url ? '<span class="tag">Video</span>' : ''}${l.resource_url ? '<span class="tag">Link</span>' : ''}${l.material_kind ? `<span class="tag tag-kind">${{ worksheet: '📝 Worksheet', test: '✅ Test', activities: '🧩 Activities' }[l.material_kind]}</span>` : ''}
+        <b>${String(k + 1).padStart(2, '0')}</b><span class="lesson-title" id="lesson-${l.id}">${esc(l.title)}${(groupDates[l.id] || []).length ? ` <span class="tag">Dates for each group</span>` : lessonState(l) === 'draft' ? ' <span class="tag">Draft</span>' : lessonState(l) === 'later' ? ` <span class="tag">Publishes ${new Date(l.publish_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</span>` : ''}${lessonObjHtml(l.objective_text)}</span>
+        ${l.video_url ? '<span class="tag">Video</span>' : ''}${l.resource_url ? '<span class="tag">Link</span>' : ''}${l.material_kind ? `<span class="tag tag-kind">${{ worksheet: 'Worksheet', test: 'Test', activities: 'Activities' }[l.material_kind]}</span>` : ''}
         ${l.material_kind && l.material_kind !== 'activities' ? `<button class="pill pill-live" data-results="${l.id}">Results</button>` : ''}
         <button class="pill pill-soft" data-up="${l.id}" ${k === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
         <button class="pill pill-soft" data-down="${l.id}" ${k === lessons.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
-        ${lessonState(l) !== 'live' && !(groupDates[l.id] || []).length ? `<button class="pill pill-live" data-pub-lesson="${l.id}">Publish now</button>` : ''}${lessonState(l) === 'live' || (groupDates[l.id] || []).length ? `<button class="pill pill-soft" data-classes-lesson="${l.id}" title="Choose which classes get this lesson, and when">👥 Classes</button>` : ''}<button class="pill pill-soft" data-edit-lesson="${l.id}">Edit</button><button class="pill pill-soft" data-copy-lesson="${l.id}" title="Copy this lesson to another course">📄 Copy to…</button>
+        ${lessonState(l) !== 'live' && !(groupDates[l.id] || []).length ? `<button class="pill pill-live" data-pub-lesson="${l.id}">Publish now</button>` : ''}${lessonState(l) === 'live' || (groupDates[l.id] || []).length ? `<button class="pill pill-soft" data-classes-lesson="${l.id}" title="Choose which classes get this lesson, and when">Classes</button>` : ''}<button class="pill pill-soft" data-edit-lesson="${l.id}">Edit</button><button class="pill pill-soft" data-copy-lesson="${l.id}" title="Copy this lesson to another course">Copy to…</button>
         <button class="pill pill-soft" data-del-lesson="${l.id}">Delete</button></div>`).join('')
       : '<p class="empty">No lessons yet. Add the first one below.</p>';
     if (typeof loadTeacherItems === 'function') loadTeacherItems(lessons, c);
@@ -805,7 +805,7 @@ async function startTeacherCourse() {
         const g = gs.find(x => x.id === forCls); if (!g || gs.length < 2) return;
         lf.when.value = 'classes';
         const note = document.createElement('p'); note.className = 'note'; note.id = 'lf-for-cls';
-        note.innerHTML = '🏫 This lesson is for the class <b>' + esc(g.slot) + '</b>. After you save, choose its date (you can tick other classes too).';
+        note.innerHTML = 'This lesson is for the class <b>' + esc(g.slot) + '</b>. After you save, choose its date (you can tick other classes too).';
         lf.querySelector('h3').after(note);
       });
     }
@@ -826,7 +826,7 @@ async function startTeacherCourse() {
     if (!d) { d = document.createElement('dialog'); d.id = 'pub-classes'; d.className = 'dlg'; document.body.appendChild(d); }
     const nowIn = toLocalInput(new Date().toISOString());
     d.innerHTML = `<form class="auth-form" style="padding:22px;display:grid;gap:12px;min-width:min(540px,90vw)">
-      <h2 style="margin:0">🚀 Publish “${esc(l.title)}”</h2>
+      <h2 style="margin:0">Publish “${esc(l.title)}”</h2>
       <p class="meta" style="margin:0">Tick the classes that get this lesson, and when. Classes you don’t tick won’t see it. Each class is told on its own date.</p>
       ${groups.map(g => { const r = gd0.find(x => x.group_id === g.id), on = onlyGroup ? g.id === onlyGroup : (gd0.length ? !!r : true);
         return `<label style="display:grid;grid-template-columns:auto minmax(0,1fr) 210px;gap:10px;align-items:center"><input type="checkbox" data-pc="${g.id}" ${on ? 'checked' : ''}>
@@ -863,7 +863,7 @@ async function startTeacherCourse() {
     if (!d) { d = document.createElement('dialog'); d.id = 'lesson-edit'; d.className = 'dlg'; document.body.appendChild(d); }
     const st = lessonState(l);
     d.innerHTML = `<form class="auth-form" id="le-form" style="padding:22px;display:grid;gap:12px;min-width:min(520px,90vw)">
-      <h2 style="margin:0">✏️ Edit lesson</h2>
+      <h2 style="margin:0">Edit lesson</h2>
       <label>Lesson title <input name="title" required value="${esc(l.title)}"></label>
       <label>Learning objectives (one per line) <textarea name="objs" rows="4">${esc(l.objective_text || '')}</textarea></label>
       <div class="two"><label>When can students see it?<select name="when"><option value="now" ${st === 'live' && !gd0.length ? 'selected' : ''}>Published</option><option value="draft" ${st === 'draft' && !gd0.length ? 'selected' : ''}>Draft (only you can see it)</option><option value="later" ${st === 'later' && !gd0.length ? 'selected' : ''}>Publish on a date…</option>${groups.length > 1 ? `<option value="groups" ${gd0.length ? 'selected' : ''}>A different date for each group…</option>` : ''}</select></label>
@@ -934,10 +934,10 @@ async function startTeacherCourse() {
     const has = new Set((certs.data || []).map(x => x.user_id));
     const rows = en.data || [];
     document.getElementById('students').innerHTML = rows.length ? rows.map(r => `<tr>
-        <td><b>${esc(r.student_name || (r.profiles ? r.profiles.full_name : '') || 'Student')}</b>${r.parent_name || r.parent_email || r.parent_phone ? `<span class="meta" style="display:block">Parent: ${esc([r.parent_name, r.parent_email, r.parent_phone].filter(Boolean).join(', '))}</span>` : ''}${r.emergency_name || r.emergency_phone ? `<span class="meta" style="display:block">Emergency contact: ${esc([r.emergency_name, r.emergency_phone].filter(Boolean).join(', '))}</span>` : ''}${r.student_age || r.student_language ? `<span class="meta" style="display:block">${esc([r.student_age ? 'Age ' + r.student_age : '', r.student_language ? 'Main language: ' + r.student_language : ''].filter(Boolean).join(', '))}</span>` : ''}${r.notes ? `<span class="meta" style="display:block">Note: ${esc(r.notes)}</span>` : ''}</td><td>${esc(r.student_grade || (r.profiles ? r.profiles.grade || '' : ''))}${slotsOf(c).length > 1 ? `<select class="slot-pick" data-slot-for="${r.user_id}" aria-label="Class time">${r.time_slot ? '' : '<option value="">Choose a time…</option>'}${slotsOf(c).map(sl => `<option ${sl === r.time_slot ? 'selected' : ''}>${esc(sl)}</option>`).join('')}</select>` : r.time_slot ? `<span class="meta" style="display:block">🕒 ${esc(r.time_slot)}</span>` : ''}</td>
+        <td><b>${esc(r.student_name || (r.profiles ? r.profiles.full_name : '') || 'Student')}</b>${r.parent_name || r.parent_email || r.parent_phone ? `<span class="meta" style="display:block">Parent: ${esc([r.parent_name, r.parent_email, r.parent_phone].filter(Boolean).join(', '))}</span>` : ''}${r.emergency_name || r.emergency_phone ? `<span class="meta" style="display:block">Emergency contact: ${esc([r.emergency_name, r.emergency_phone].filter(Boolean).join(', '))}</span>` : ''}${r.student_age || r.student_language ? `<span class="meta" style="display:block">${esc([r.student_age ? 'Age ' + r.student_age : '', r.student_language ? 'Main language: ' + r.student_language : ''].filter(Boolean).join(', '))}</span>` : ''}${r.notes ? `<span class="meta" style="display:block">Note: ${esc(r.notes)}</span>` : ''}</td><td>${esc(r.student_grade || (r.profiles ? r.profiles.grade || '' : ''))}${slotsOf(c).length > 1 ? `<select class="slot-pick" data-slot-for="${r.user_id}" aria-label="Class time">${r.time_slot ? '' : '<option value="">Choose a time…</option>'}${slotsOf(c).map(sl => `<option ${sl === r.time_slot ? 'selected' : ''}>${esc(sl)}</option>`).join('')}</select>` : r.time_slot ? `<span class="meta" style="display:block">${esc(r.time_slot)}</span>` : ''}</td>
         <td>${new Date(r.created_at).toLocaleDateString('en-GB')}</td>
         <td><div class="bar small"><i style="width:${r.progress}%"></i></div> ${r.progress}%</td>
-        <td><a class="pill pill-live" href="teacher-certificates.html?course=${id}&student=${r.user_id}">🏅 Award</a> <button type="button" class="link-btn" data-remove-stud="${r.user_id}" data-name="${esc(r.student_name || (r.profiles ? r.profiles.full_name : '') || 'this student')}">Remove</button></td></tr>`).join('')
+        <td><a class="pill pill-live" href="teacher-certificates.html?course=${id}&student=${r.user_id}">Award</a> <button type="button" class="link-btn" data-remove-stud="${r.user_id}" data-name="${esc(r.student_name || (r.profiles ? r.profiles.full_name : '') || 'this student')}">Remove</button></td></tr>`).join('')
       : '<tr><td colspan="5" class="empty">No students have registered for this course yet.</td></tr>';
   }
   loadStudents();
@@ -1091,7 +1091,7 @@ async function startAdmin() {
     document.getElementById('n-declined').textContent = declined.length;
     document.getElementById('pending').innerHTML = pending.length ? pending.map(p => person(p,
       `<button class="pill pill-live" data-act="approve_teacher" data-id="${p.id}">Approve</button><button class="pill pill-soft danger" data-act="decline_teacher" data-id="${p.id}" data-name="${esc(p.full_name || '')}">Decline</button>`)).join('')
-      : '<p class="empty">No requests waiting. 🎉</p>';
+      : '<p class="empty">No requests waiting.</p>';
     document.getElementById('teachers').innerHTML = teachers.length ? teachers.map(p => person(p,
       `<span class="tag tag-now">Teacher</span><button class="pill pill-soft danger" data-act="remove_teacher" data-id="${p.id}" data-name="${esc(p.full_name || '')}">Remove</button>`)).join('')
       : '<p class="empty">No approved teachers yet.</p>';
@@ -1138,9 +1138,9 @@ async function startTeacherRequests() {
         <div class="person-info"><h4>${esc(nm(b))} has requested a session with you</h4>
           <span class="meta">${esc(when(b.starts_at))}${b.profiles && b.profiles.grade ? ' · ' + esc(b.profiles.grade) : ''}</span>
           ${b.note ? `<span class="meta">“${esc(b.note)}”</span>` : ''}
-        ${b.suggested_at ? `<span class="meta">🕒 You suggested ${esc(when(b.suggested_at))}. Waiting for the student to answer.</span>` : ''}
-        ${b.parent_ok === false ? '<span class="meta">👪 Waiting for the parent to agree. You can accept once they do.</span>' : ''}</div>
-        <div class="person-actions">${b.parent_ok === false ? '' : `<button class="pill pill-live" data-ans="1" data-id="${b.id}">Accept</button>`}<button class="pill pill-soft" data-suggest="${b.id}">🕒 Suggest a different time</button><button class="pill pill-soft" data-thread="${b.id}" data-title="Session with ${esc(nm(b))}" data-when="${esc(b.starts_at)}">💬 Thread</button><button class="pill pill-soft danger" data-ans="0" data-id="${b.id}">Reject</button></div>
+        ${b.suggested_at ? `<span class="meta">You suggested ${esc(when(b.suggested_at))}. Waiting for the student to answer.</span>` : ''}
+        ${b.parent_ok === false ? '<span class="meta">Waiting for the parent to agree. You can accept once they do.</span>' : ''}</div>
+        <div class="person-actions">${b.parent_ok === false ? '' : `<button class="pill pill-live" data-ans="1" data-id="${b.id}">Accept</button>`}<button class="pill pill-soft" data-suggest="${b.id}">Suggest a different time</button><button class="pill pill-soft" data-thread="${b.id}" data-title="Session with ${esc(nm(b))}" data-when="${esc(b.starts_at)}">Thread</button><button class="pill pill-soft danger" data-ans="0" data-id="${b.id}">Reject</button></div>
         <form class="suggest-form" data-sform="${b.id}" hidden><label>New date and time <input type="datetime-local" name="at" required></label><label>Message (optional) <input name="msg" maxlength="200" placeholder="For example: I’m teaching then. Does this time work?"></label><button class="pill pill-live">Send suggestion</button></form></article>`).join('')
       : '<p class="empty">No requests waiting.</p>';
     document.getElementById('accepted').innerHTML = acc.length ? acc.map(b => {
@@ -1148,12 +1148,12 @@ async function startTeacherRequests() {
       const soon = new Date(b.starts_at) - Date.now() < 15 * 60e3;
       return `<article class="event ev-book"><div><h4>Session with ${esc(nm(b))}</h4><span class="meta">${esc(b.note || '')}</span><span class="when">${esc(when(b.starts_at))}</span>
         ${m.meeting_link ? `<span class="meta">The student joins with the same link from their calendar. Open it a few minutes early.</span>` : `<span class="meta">⚠️ Add your meeting link (Google Meet or Zoom) in <a href="teacher-settings.html">Account Settings → Mentor sessions</a> so you and the student can join.</span>`}</div>
-        <div class="event-actions">${m.meeting_link ? `<a class="pill ${live || soon ? 'pill-live' : 'pill-soft'}" href="${esc(m.meeting_link)}" target="_blank" rel="noopener">${live || soon ? '▶ Join now' : '🔗 Meeting link'}</a>` : ''}<button class="pill pill-soft" data-thread="${b.id}" data-title="Session with ${esc(nm(b))}" data-when="${esc(b.starts_at)}">💬 Session thread</button><span class="tag ${live ? 'tag-now' : ''}">${rel}</span></div></article>`;
+        <div class="event-actions">${m.meeting_link ? `<a class="pill ${live || soon ? 'pill-live' : 'pill-soft'}" href="${esc(m.meeting_link)}" target="_blank" rel="noopener">${live || soon ? '▶ Join now' : 'Meeting link'}</a>` : ''}<button class="pill pill-soft" data-thread="${b.id}" data-title="Session with ${esc(nm(b))}" data-when="${esc(b.starts_at)}">Session thread</button><span class="tag ${live ? 'tag-now' : ''}">${rel}</span></div></article>`;
     }).join('') : '<p class="empty">No accepted sessions coming up.</p>';
     let pastBox = document.getElementById('past-sessions');
     if (!pastBox) { pastBox = document.createElement('section'); pastBox.id = 'past-sessions'; document.getElementById('accepted').after(pastBox); }
     pastBox.innerHTML = past.length ? `<h2 class="dash-h">Recent sessions (last 30 days)</h2><p class="hint">Write a short summary after each session. The student and their parents see it, and parents get it by email.</p>` + past.map(b => `<article class="event ev-book"><div><h4>Session with ${esc(nm(b))}</h4><span class="when">${esc(when(b.starts_at))}</span></div>
-        <div class="event-actions"><button class="pill pill-live" data-thread="${b.id}" data-title="Session with ${esc(nm(b))}" data-when="${esc(b.starts_at)}" data-summary="1">📋 Write a summary</button><button class="pill pill-soft" data-thread="${b.id}" data-title="Session with ${esc(nm(b))}" data-when="${esc(b.starts_at)}">💬 Thread</button></div></article>`).join('') : '';
+        <div class="event-actions"><button class="pill pill-live" data-thread="${b.id}" data-title="Session with ${esc(nm(b))}" data-when="${esc(b.starts_at)}" data-summary="1">Write a summary</button><button class="pill pill-soft" data-thread="${b.id}" data-title="Session with ${esc(nm(b))}" data-when="${esc(b.starts_at)}">Thread</button></div></article>`).join('') : '';
   }
   load();
   document.addEventListener('click', e => {
@@ -1199,7 +1199,7 @@ async function startTeacherSettings() {
     const up = await db.storage.from('course-images').upload(path, file, { contentType: file.type });
     if (up.error) { tpMsg.textContent = /bucket|not found/i.test(up.error.message || '') ? 'Uploading needs a Supabase update first (teacher_photo.sql).' : '⚠️ ' + up.error.message; return; }
     f.photo_url.value = db.storage.from('course-images').getPublicUrl(path).data.publicUrl; showPhoto();
-    tpMsg.textContent = '✅ Uploaded. Press Update to save your profile.';
+    tpMsg.textContent = 'Uploaded. Press Update to save your profile.';
   });
   f.addEventListener('submit', async e => {
     e.preventDefault();
@@ -1270,8 +1270,8 @@ async function teacherVerification(user, p) {
     if (error) { list.innerHTML = '<p class="meta">Run the latest database update (Batch 6) to upload documents.</p>'; return; }
     const { data: me } = await db.from('profiles').select('verified_at, safeguarding_agreed_at').eq('id', user.id).maybeSingle();
     code.checked = !!(me && me.safeguarding_agreed_at);
-    list.innerHTML = (me && me.verified_at ? '<p class="cd-done" style="color:#2FA08A;font-weight:800">✅ You’re a verified teacher.</p>' : '<p class="meta">⏳ Not verified yet.</p>')
-      + ((data || []).length ? '<ul class="meta">' + data.map(d => `<li>📎 ${esc(names[d.kind] || d.kind)}: uploaded ${new Date(d.uploaded_at).toLocaleDateString('en-GB')}</li>`).join('') + '</ul>' : '');
+    list.innerHTML = (me && me.verified_at ? '<p class="cd-done" style="color:#2FA08A;font-weight:800">You’re a verified teacher.</p>' : '<p class="meta">Not verified yet.</p>')
+      + ((data || []).length ? '<ul class="meta">' + data.map(d => `<li>${esc(names[d.kind] || d.kind)}: uploaded ${new Date(d.uploaded_at).toLocaleDateString('en-GB')}</li>`).join('') + '</ul>' : '');
   }
   draw();
   document.getElementById('vsave').onclick = async () => {
@@ -1297,7 +1297,7 @@ function scheduleGroupClasses(c, gid, slot, gname) {
   const gd = guessDays(slot), names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const today = new Date().toISOString().slice(0, 10);
   d.innerHTML = `<form class="auth-form" style="display:grid;gap:12px;min-width:min(520px,88vw)">
-    <h2 style="margin:0">📅 Live classes for ${esc(slot || gname)}</h2>
+    <h2 style="margin:0">Live classes for ${esc(slot || gname)}</h2>
     <p class="meta" style="margin:0">Think Nest makes a live class for every chosen day between the two dates. Students in this group see them in their calendar and get a reminder.</p>
     <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:6px">Days</legend><div style="display:flex;flex-wrap:wrap;gap:8px">${names.map((n, i) => `<label class="remember"><input type="checkbox" name="day" value="${i}" ${gd.includes(i) ? 'checked' : ''}> ${n}</label>`).join('')}</div></fieldset>
     <div class="two"><label>Start time <input type="time" name="time" required value="17:00"></label><label>Length (minutes) <input type="number" name="mins" min="10" max="240" value="${c.lesson_minutes || 60}"></label></div>
@@ -1347,7 +1347,7 @@ async function teacherChecklist(user, p) {
   ];
   const done = steps.filter(s => s[0]).length;
   if (done === steps.length) return;
-  host.insertAdjacentHTML('afterend', `<section class="panel getting-started"><h2 class="dash-h">🚀 Getting started <span class="count">${done} of ${steps.length}</span></h2>
+  host.insertAdjacentHTML('afterend', `<section class="panel getting-started"><h2 class="dash-h">Getting started <span class="count">${done} of ${steps.length}</span></h2>
     <div class="bar" style="margin:4px 0 14px"><i style="width:${Math.round(done / steps.length * 100)}%"></i></div>
     <ol class="steps-list">${steps.map(([ok, label, href]) => `<li class="${ok ? 'done' : ''}">${ok ? '✅ ' + esc(label) : `<a href="${href}"><b>${esc(label)}</b></a>`}</li>`).join('')}</ol></section>`);
 }

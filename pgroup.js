@@ -19,7 +19,7 @@ async function startParentGroup() {
     const owner = g.owner_id === uid || isAdmin, member = owner || (mine && mine.status === 'active');
     const head = `<section class="cx-hero"><span class="cx-cup">👥</span><div><span class="hub-kicker">Parent group · started by ${E(g.owner_name || 'a parent')}</span><h1>${E(g.name)}</h1>${g.about ? `<p>${E(g.about)}</p>` : ''}</div></section>`;
     if (!member) {
-      box.innerHTML = head + `<section class="panel"><p>${mine ? '⏳ Your request to join is waiting for the host to approve.' : 'Join this group to see its posts, resources and members.'}</p>
+      box.innerHTML = head + `<section class="panel"><p>${mine ? 'Your request to join is waiting for the host to approve.' : 'Join this group to see its posts, resources and members.'}</p>
         ${mine ? '<button type="button" class="link-btn" id="pg-leave">Cancel my request</button>' : '<button type="button" class="btn btn-red" id="pg-join">Ask to join</button>'}</section>`;
       return;
     }
@@ -35,12 +35,12 @@ async function startParentGroup() {
     box.innerHTML = head + `<div class="pg-grid"><div>
         <form class="panel auth-form" id="pg-post"><label>Share with the group <textarea name="body" rows="3" maxlength="2000" required placeholder="Ask a question, share a tip or a resource…"></textarea></label>
           <label>Link to a resource (optional) <input type="url" name="link" placeholder="https://…"></label>
-          <p class="meta">🛡️ Keep it respectful. No personal contact details. Posts can be reviewed by Think Nest.</p>
+          <p class="meta">Keep it respectful. No personal contact details. Posts can be reviewed by Think Nest.</p>
           <button class="btn btn-red">Post</button></form>
         ${(ps || []).length ? ps.map(p => `<article class="panel post"><header class="post-head"><span class="initials">${E(ini(p.author_name))}</span><div><b>${E(p.author_name || 'A parent')}</b><span class="meta">${when(p.created_at)}</span></div>
             ${p.author_id === uid || owner ? `<button type="button" class="link-btn" data-pdel="${p.id}">Delete</button>` : ''}</header>
-            <p>${E(p.body).replace(/\n/g, '<br>')}</p>${p.link ? `<p><a href="${E(p.link)}" target="_blank" rel="noopener">📎 ${E(p.link)}</a></p>` : ''}</article>`).join('')
-          : '<div class="empty-box"><p>No posts yet. Say hello to the group! 👋</p></div>'}
+            <p>${E(p.body).replace(/\n/g, '<br>')}</p>${p.link ? `<p><a href="${E(p.link)}" target="_blank" rel="noopener">${E(p.link)}</a></p>` : ''}</article>`).join('')
+          : '<div class="empty-box"><p>No posts yet. Say hello to the group!</p></div>'}
       </div><aside>
         ${owner && waiting.length ? `<section class="panel"><h3>Asking to join (${waiting.length})</h3>${waiting.map(m => `<div class="pending-row"><span class="initials">${E(ini(m.user_name))}</span><div><b>${E(m.user_name)}</b></div>
             <span class="req-actions"><button class="pill pill-live" data-mok="${m.user_id}">Approve</button><button class="pill pill-soft" data-mno="${m.user_id}">Decline</button></span></div>`).join('')}</section>` : ''}

@@ -15,7 +15,7 @@ async function startMyClasses() {
   const courses = (cs0 || []).filter(c => c.published !== false && (c.audience || 'students') === 'students');
   const ids = courses.map(c => c.id);
   if (!ids.length) {
-    $('mc-home').innerHTML = '<div class="empty-box"><p>🏫 Your classes appear here once you publish a course for students.</p><a class="btn btn-red" href="teacher-courses.html">Go to My courses</a></div>';
+    $('mc-home').innerHTML = '<div class="empty-box"><p>Your classes appear here once you publish a course for students.</p><a class="btn btn-red" href="teacher-courses.html">Go to My courses</a></div>';
     return;
   }
   const [{ data: groups }, { data: enr }, { data: sess }, { data: reqs }] = await Promise.all([
@@ -82,8 +82,8 @@ async function startMyClasses() {
       return `<button type="button" class="mc-tile" data-k="${esc(k.key)}" style="background:${bg};color:${fg}">
         <span class="mc-t-course">${esc(k.course.title)}</span>
         <span class="mc-t-time">${esc(k.loose ? '⚠️ No class time yet' : k.slot || 'All students')}</span>
-        <span class="mc-t-count">👩‍🎓 ${k.students.length}${k.cap ? ' of ' + k.cap : ''} student${k.students.length === 1 && !k.cap ? '' : 's'}${full ? ' · <b>full</b>' : ''}</span>
-        <span class="mc-t-chips">${k.today ? `<i style="background:${ac};color:#fff">⏰ Class today</i>` : ''}<i>${k.toMark ? '📝 ' + k.toMark + ' to mark' : '✅ All marked'}</i>${k.next ? `<i>🎥 ${esc(nextText(k.next))}</i>` : ''}</span></button>`; }).join('');
+        <span class="mc-t-count">${k.students.length}${k.cap ? ' of ' + k.cap : ''} student${k.students.length === 1 && !k.cap ? '' : 's'}${full ? ' · <b>full</b>' : ''}</span>
+        <span class="mc-t-chips">${k.today ? `<i style="background:${ac};color:#fff">Class today</i>` : ''}<i>${k.toMark ? '📝 ' + k.toMark + ' to mark' : 'All marked'}</i>${k.next ? `<i>${esc(nextText(k.next))}</i>` : ''}</span></button>`; }).join('');
   }
   $('mc-tiles').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; open(classes.find(k => k.key === b.dataset.k)); });
   function showTiles() {
@@ -100,7 +100,7 @@ async function startMyClasses() {
     const big = (ic, label, sub, attrs, hot) => `<${attrs.startsWith('href') ? 'a' : 'button type="button"'} class="mc-big ${hot ? 'hot' : ''}" ${attrs}><span class="mc-big-ic">${ic}</span><b>${label}</b><span>${sub}</span></${attrs.startsWith('href') ? 'a' : 'button'}>`;
     $('mc-class').innerHTML = `<button type="button" class="link-btn" id="mc-back">‹ All my classes</button>
       <header class="mc-class-head" style="background:${bg};color:${fg};display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div><span class="mc-t-course">${esc(c.title)}</span><h2>${esc(k.loose ? 'Students without a class time' : k.slot || 'All students')}</h2>
-        <span>👩‍🎓 ${k.students.length}${k.cap ? ' of ' + k.cap : ''} students · ${n ? (live ? '🔴 Live class now or very soon' : '🎥 Next class: ' + esc(when(n.starts_at))) : 'No live class scheduled'}</span></div>
+        <span>${k.students.length}${k.cap ? ' of ' + k.cap : ''} students · ${n ? (live ? 'Live class now or very soon' : 'Next class: ' + esc(when(n.starts_at))) : 'No live class scheduled'}</span></div>
         <a class="btn btn-white" href="teacher-course.html?id=${c.id}#edit" title="Class times, places for each time, days, description and more">⚙️ Class settings</a></header>
       <div class="mc-bigs">
         ${n && n.meeting_link ? big('🎥', 'Start class', live ? 'It’s time!' : esc(nextText(n)), `href="${esc(n.meeting_link)}" target="_blank" rel="noopener"`, live) : big('🎥', 'Schedule classes', 'Set up live classes', `href="teacher-course.html?id=${c.id}"`)}
@@ -108,7 +108,7 @@ async function startMyClasses() {
         ${big('➕', 'Add a lesson', 'For this class', `href="teacher-course.html?id=${c.id}${k.group ? '&cls=' + k.group.id : ''}#add-lesson"`)}
         ${big('📤', 'Send a resource', 'To chosen students', 'id="mc-send-big"')}
       </div>
-      <nav class="mc-tabs"><button type="button" class="on" data-mt="students">👩‍🎓 Students</button><button type="button" data-mt="work">📝 Work to mark${k.toMark ? ' (' + k.toMark + ')' : ''}<span id="mc-work-n" hidden></span></button><button type="button" data-mt="certs">🏅 Certificates</button><button type="button" data-mt="settings">⚙️ Settings</button>
+      <nav class="mc-tabs"><button type="button" class="on" data-mt="students">Students</button><button type="button" data-mt="work">Work to mark${k.toMark ? ' (' + k.toMark + ')' : ''}<span id="mc-work-n" hidden></span></button><button type="button" data-mt="certs">Certificates</button><button type="button" data-mt="settings">⚙️ Settings</button>
         <span class="mc-more">More: <a href="teacher-course.html?id=${c.id}#t-reqs">Registrations</a> · <a href="teacher-course.html?id=${c.id}#t-groups">Group</a> · <a href="teacher-course.html?id=${c.id}#t-reports">Reports</a> · <a href="teacher-course.html?id=${c.id}#t-sgroups">Study groups</a> · <a href="teacher-course.html?id=${c.id}#t-recs">Recordings</a> · <a href="teacher-insights.html">Insights</a></span></nav>
       <section class="panel"><div id="mc-students"><p class="empty">Loading…</p></div><div id="mc-work" hidden></div><div id="mc-certs" hidden></div><div id="mc-settings" hidden></div></section>`;
     $('mc-back').onclick = showTiles;
@@ -141,12 +141,12 @@ async function startMyClasses() {
     const attOf = s => att.find(a => (a.student_id || a.user_id || a.id) === s.user_id) || att.find(a => a.full_name && a.full_name === nameOf(s));
     box.innerHTML = `<div class="mc-table"><div class="mc-row mc-th"><span>Student</span><span>Progress</span><span>Attendance</span><span></span></div>
       ${k.students.map(s => { const a = attOf(s), p = a && typeof attPct === 'function' ? attPct(a) : null, pa = parents[s.user_id] || [];
-        const contact = pa.length ? `<a class="link-btn" href="messages.html?with=${pa[0]}">✉️ Parent</a>` : s.parent_email ? `<a class="link-btn" href="mailto:${esc(s.parent_email)}">✉️ Parent</a>` : '';
+        const contact = pa.length ? `<a class="link-btn" href="messages.html?with=${pa[0]}">Parent</a>` : s.parent_email ? `<a class="link-btn" href="mailto:${esc(s.parent_email)}">Parent</a>` : '';
         return `<div class="mc-row"><span class="mc-who"><input type="checkbox" data-pick="${s.user_id}" aria-label="Choose ${esc(nameOf(s))}"><span class="initials" data-av="${s.user_id}">${esc(ini(nameOf(s)))}</span><span><b>${esc(nameOf(s))}</b>${s.profiles && s.profiles.grade ? `<span class="meta" style="display:block">${esc(s.profiles.grade)}</span>` : ''}</span></span>
           <span><span class="bar small"><i style="width:${Number(s.progress) || 0}%"></i></span> ${Number(s.progress) || 0}%</span>
           <span class="att-pct ${p == null ? '' : p >= 90 ? 'good' : p >= 75 ? 'ok' : 'low'}">${p == null ? '–' : p + '%'}</span>
-          <span class="mc-links">${contact}<a class="link-btn" href="teacher-certificates.html?course=${k.course.id}&student=${s.user_id}">🏅 Certificate</a></span></div>`; }).join('')}</div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center"><button type="button" class="pill pill-soft" id="mc-pick-all">Tick everyone</button><button type="button" class="btn btn-red" id="mc-send">📤 Send a resource to ticked students</button></div>
+          <span class="mc-links">${contact}<a class="link-btn" href="teacher-certificates.html?course=${k.course.id}&student=${s.user_id}">Certificate</a></span></div>`; }).join('')}</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center"><button type="button" class="pill pill-soft" id="mc-pick-all">Tick everyone</button><button type="button" class="btn btn-red" id="mc-send">Send a resource to ticked students</button></div>
       <p class="meta" style="margin-top:10px">Attendance counts present and late. 90%+ green, 75–89% amber, below 75% red.</p>`;
   }
 
@@ -172,14 +172,14 @@ async function startMyClasses() {
     const card = r => { const it = itemOf(r.item_id);
       return `<article class="panel mc-hand" data-iid="${r.item_id}" data-sid="${r.student_id}">
         <header style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><b>${esc(nameOf(r.student_id))}</b> · ${esc(it.title || 'Task')}<span class="meta" style="display:block">${esc(lessonOf(it.lesson_id))} · handed in ${new Date(r.submitted_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}${r.attempts > 1 ? ' · 🔁 ' + r.attempts + ' times' : ''}</span></span>
-          <span class="tag ${r.needs_marking ? 'tag-wait' : ''}">${r.needs_marking ? '⏳ To mark' : '✅ Marked' + (r.teacher_score != null ? ' · ' + r.teacher_score : '')}</span></header>
+          <span class="tag ${r.needs_marking ? 'tag-wait' : ''}">${r.needs_marking ? 'To mark' : 'Marked' + (r.teacher_score != null ? ' · ' + r.teacher_score : '')}</span></header>
         ${r.auto_total ? `<p class="meta">Auto-marked: <b>${r.auto_score ?? 0} / ${r.auto_total}</b></p>` : ''}
         ${r.text_answer ? `<div class="written">${esc(r.text_answer).replace(/\n/g, '<br>')}</div>` : ''}
-        ${r.file_path ? `<button type="button" class="pill pill-soft" data-handin="${esc(r.file_path)}">📎 ${esc(r.file_name || 'Open their work')}</button>` : ''}
+        ${r.file_path ? `<button type="button" class="pill pill-soft" data-handin="${esc(r.file_path)}">${esc(r.file_name || 'Open their work')}</button>` : ''}
         <div class="two"><label>Score <input type="number" name="score" min="0" step="0.5" value="${r.teacher_score ?? (r.auto_total ? r.auto_score ?? '' : '')}"></label><label>Feedback for the student <input type="text" name="comment" maxlength="500" value="${esc(r.teacher_comment || '')}"></label></div>
         <button type="button" class="btn btn-red" data-save-mark>Save mark and feedback</button></article>`; };
-    box.innerHTML = (todo.length ? `<h3>⏳ To mark (${todo.length})</h3>` + todo.map(card).join('') : '<div class="empty-box"><p>🎉 Nothing to mark for this class right now.</p></div>')
-      + (done.length ? `<details class="hubreq-done" style="margin-top:14px"><summary>✅ Already marked (${done.length})</summary>${done.map(card).join('')}</details>` : '');
+    box.innerHTML = (todo.length ? `<h3>To mark (${todo.length})</h3>` + todo.map(card).join('') : '<div class="empty-box"><p>Nothing to mark for this class right now.</p></div>')
+      + (done.length ? `<details class="hubreq-done" style="margin-top:14px"><summary>Already marked (${done.length})</summary>${done.map(card).join('')}</details>` : '');
     box.onclick = async e => {
       const h = e.target.closest('[data-handin]');
       if (h) { const { data, error } = await db.storage.from('hand-ins').createSignedUrl(h.dataset.handin, 600); if (error) return say(friendly(error)); return window.open(data.signedUrl, '_blank', 'noopener'); }
@@ -200,14 +200,14 @@ async function startMyClasses() {
     const capOwn = (c.slot_caps || {})[k.slot];
     if (k.loose) { box.innerHTML = '<div class="empty-box"><p>These students registered before a class time was chosen. Move each one to a class time from the course page (Students tab).</p><a class="btn btn-red" href="teacher-course.html?id=' + c.id + '#t-students">Open the Students tab</a></div>'; return; }
     box.innerHTML = `<div class="mc-set">
-      ${hasTime ? `<form class="mc-set-card" id="mcs-time"><h3>🕒 Class time</h3><p class="meta">Families see this when they register, and it shows on calendars. Students in this class stay in it.</p>
+      ${hasTime ? `<form class="mc-set-card" id="mcs-time"><h3>Class time</h3><p class="meta">Families see this when they register, and it shows on calendars. Students in this class stay in it.</p>
         <label>Days and time <input name="slot" maxlength="80" value="${esc(k.slot)}" placeholder="For example, Mon and Thu, 5–7 pm"></label><button class="btn btn-red">Save class time</button></form>`
-      : `<div class="mc-set-card"><h3>🕒 Class time</h3><p class="meta">This course doesn’t have class times yet, so all students are in one class. Add times (for example, a Monday class and a Wednesday class) in the course settings, and students choose one when they register.</p><a class="btn btn-white outline" href="teacher-course.html?id=${c.id}#edit">Add class times</a></div>`}
-      <form class="mc-set-card" id="mcs-cap"><h3>👩‍🎓 Places in this class</h3><p class="meta">${k.students.length} student${k.students.length === 1 ? '' : 's'} now. When it’s full, families can choose another time or join this class’s waiting list.</p>
+      : `<div class="mc-set-card"><h3>Class time</h3><p class="meta">This course doesn’t have class times yet, so all students are in one class. Add times (for example, a Monday class and a Wednesday class) in the course settings, and students choose one when they register.</p><a class="btn btn-white outline" href="teacher-course.html?id=${c.id}#edit">Add class times</a></div>`}
+      <form class="mc-set-card" id="mcs-cap"><h3>Places in this class</h3><p class="meta">${k.students.length} student${k.students.length === 1 ? '' : 's'} now. When it’s full, families can choose another time or join this class’s waiting list.</p>
         <label>Maximum students <input type="number" name="cap" min="1" max="500" value="${hasTime ? (capOwn != null ? capOwn : '') : (c.max_students || '')}" placeholder="${c.max_students || 'No limit'}"></label>
         ${hasTime ? `<p class="meta">Leave it empty to use the course maximum${c.max_students ? ' (' + c.max_students + ')' : ''}.</p>` : ''}<button class="btn btn-red">Save places</button></form>
-      <div class="mc-set-card"><h3>📘 Course settings</h3><p class="meta">Description, dates, demo video, lesson length, other class times and more. These are shared by all classes of “${esc(c.title)}”.</p><a class="btn btn-white outline" href="teacher-course.html?id=${c.id}#edit">Open course settings</a></div>
-      ${hasTime && sl.length > 1 ? `<div class="mc-set-card"><h3>🗑️ Remove this class time</h3><p class="meta">Only possible when the class has no students, requests or waiting list. Other class times aren’t affected.</p><button type="button" class="btn btn-white outline" id="mcs-remove" ${k.students.length ? 'disabled' : ''}>${k.students.length ? 'Move the students first' : 'Remove this class time'}</button></div>` : ''}
+      <div class="mc-set-card"><h3>Course settings</h3><p class="meta">Description, dates, demo video, lesson length, other class times and more. These are shared by all classes of “${esc(c.title)}”.</p><a class="btn btn-white outline" href="teacher-course.html?id=${c.id}#edit">Open course settings</a></div>
+      ${hasTime && sl.length > 1 ? `<div class="mc-set-card"><h3>Remove this class time</h3><p class="meta">Only possible when the class has no students, requests or waiting list. Other class times aren’t affected.</p><button type="button" class="btn btn-white outline" id="mcs-remove" ${k.students.length ? 'disabled' : ''}>${k.students.length ? 'Move the students first' : 'Remove this class time'}</button></div>` : ''}
     </div>`;
     const tf = $('mcs-time');
     if (tf) tf.onsubmit = async e => {
@@ -245,12 +245,12 @@ async function startMyClasses() {
     try { const { data } = await db.from('certificates').select('user_id, title').eq('course_id', k.course.id).in('user_id', k.students.map(s => s.user_id)); certs = data || []; } catch (_) {}
     const nameOf = s => s.student_name || (s.profiles && s.profiles.full_name) || 'Student';
     const ready = k.students.filter(s => (Number(s.progress) || 0) >= 100 && !certs.some(c => c.user_id === s.user_id)).length;
-    box.innerHTML = `${ready ? `<p class="note big-note">🎓 ${ready} student${ready === 1 ? ' has' : 's have'} finished every lesson and ${ready === 1 ? 'doesn’t' : 'don’t'} have a certificate yet.</p>` : ''}
+    box.innerHTML = `${ready ? `<p class="note big-note">${ready} student${ready === 1 ? ' has' : 's have'} finished every lesson and ${ready === 1 ? 'doesn’t' : 'don’t'} have a certificate yet.</p>` : ''}
       <div class="mc-table">${k.students.map(s => { const got = certs.filter(c => c.user_id === s.user_id);
         return `<div class="mc-row"><span class="mc-who"><span class="initials">${esc(ini(nameOf(s)))}</span><b>${esc(nameOf(s))}</b></span>
           <span><span class="bar small"><i style="width:${Number(s.progress) || 0}%"></i></span> ${Number(s.progress) || 0}%</span>
           <span>${got.length ? '✅ ' + got.length : '–'}</span>
-          <span class="mc-links">${got.map(c => `<span class="meta">🏅 ${esc(c.title)}</span>`).join('')}<a class="pill ${(Number(s.progress) || 0) >= 100 && !got.length ? 'pill-live' : 'pill-soft'}" href="teacher-certificates.html?course=${k.course.id}&student=${s.user_id}">🏅 Give certificate</a></span></div>`; }).join('')}</div>`;
+          <span class="mc-links">${got.map(c => `<span class="meta">${esc(c.title)}</span>`).join('')}<a class="pill ${(Number(s.progress) || 0) >= 100 && !got.length ? 'pill-live' : 'pill-soft'}" href="teacher-certificates.html?course=${k.course.id}&student=${s.user_id}">Give certificate</a></span></div>`; }).join('')}</div>`;
   }
 
   document.addEventListener('click', e => {

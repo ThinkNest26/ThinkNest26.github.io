@@ -53,7 +53,7 @@ async function startSchool() {
   if (error || !mine.length) {
     const { data: req } = await db.from('school_requests').select('school_name, status').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1);
     box.innerHTML = req && req.length && req[0].status === 'pending'
-      ? `<div class="empty-box"><p>⏳ <b>${SC_E(req[0].school_name)}</b> is waiting for approval by the Think Nest team.</p></div>`
+      ? `<div class="empty-box"><p><b>${SC_E(req[0].school_name)}</b> is waiting for approval by the Think Nest team.</p></div>`
       : '<div class="empty-box"><p>You’re not a leader of a school on Think Nest yet. To bring your school to Think Nest, register it from the <b>School Leader</b> card.</p><a class="btn btn-red" href="school-register.html">Register a school</a></div>';
     return;
   }
@@ -73,7 +73,7 @@ async function startSchool() {
     head_of_department: ['coverage', 'announce'],                                                          // subject coordinator: their subject
     admin_staff: ['attendance', 'announce'] };                                                             // school admin: nothing academic
   const allowTab = k => profile.role === 'admin' || !ROLE_TABS[S.my_role] || ROLE_TABS[S.my_role].includes(k);
-  const tabs = (teacherMode ? [['dashboard', '📊 Dashboard'], ['attendance', '📋 Attendance'], ['coverage', '🗺️ Coverage']] : [['overview', '🏠 Overview'], ['dashboard', '📊 Dashboard'], ['attendance', '📋 Attendance'], ['coverage', '🗺️ Coverage'], ['reports', '📝 Reports'], ['announce', '📣 Announcements']].concat(['principal', 'vice_principal', 'assistant_principal', 'it', 'inclusion_lead'].includes(S.my_role) || profile.role === 'admin' ? [['evidence', '📂 Evidence']] : [], [['people', '👥 People']]).concat(canManage ? [['import', '📥 Import']] : [], [['settings', '⚙️ School settings']])).filter(([k]) => teacherMode || allowTab(k));
+  const tabs = (teacherMode ? [['dashboard', 'Dashboard'], ['attendance', 'Attendance'], ['coverage', 'Coverage']] : [['overview', 'Overview'], ['dashboard', 'Dashboard'], ['attendance', 'Attendance'], ['coverage', 'Coverage'], ['reports', 'Reports'], ['announce', 'Announcements']].concat(['principal', 'vice_principal', 'assistant_principal', 'it', 'inclusion_lead'].includes(S.my_role) || profile.role === 'admin' ? [['evidence', 'Evidence']] : [], [['people', 'People']]).concat(canManage ? [['import', 'Import']] : [], [['settings', '⚙️ School settings']])).filter(([k]) => teacherMode || allowTab(k));
   box.innerHTML = `<section class="sc-hero" id="sc-hero"></section>
     ${mine.length > 1 ? `<label class="sc-switch">School <select id="sc-pick">${mine.map(s => `<option value="${s.id}" ${s.id === sid ? 'selected' : ''}>${SC_E(s.name)}</option>`).join('')}</select></label>` : ''}
     <div class="tabs sc-tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="false" data-sct="${k}">${l}</button>`).join('')}</div>
@@ -101,15 +101,15 @@ async function startSchool() {
     if (window.TN_PREVIEW || !(canManage || profile.role === 'admin') || document.getElementById('pv-panel')) return;
     const { data: cm } = await db.from('schools').select('curriculum_map').eq('id', sid).maybeSingle();
     if (document.getElementById('pv-panel') || !document.getElementById('sc-pane')) return;
-    const PV = [['teacher', '👩‍🏫 Teacher'], ['coordinator', '🎓 Grade level leader'], ['head_of_department', '📚 Subject coordinator'], ['inclusion_team', '🤝 Inclusion team (LSA)'],
-      ['admin_staff', '🗂️ School admin'], ['inclusion_lead', '🧩 Inclusion lead'], ['it', '💻 IT'], ['assistant_principal', '🌍 PYP coordinator']];
+    const PV = [['teacher', 'Teacher'], ['coordinator', 'Grade level leader'], ['head_of_department', 'Subject coordinator'], ['inclusion_team', 'Inclusion team (LSA)'],
+      ['admin_staff', 'School admin'], ['inclusion_lead', 'Inclusion lead'], ['it', 'IT'], ['assistant_principal', 'PYP coordinator']];
     const map = (cm && cm.curriculum_map) || {}, subs = Object.keys(map).filter(k => map[k] !== 'none').length ? Object.keys(map).filter(k => map[k] !== 'none') : ['English', 'Maths', 'Science'];
-    pane().insertAdjacentHTML('afterbegin', `<section class="panel pv-panel" id="pv-panel"><h2>👁️ Preview as a role</h2>
+    pane().insertAdjacentHTML('afterbegin', `<section class="panel pv-panel" id="pv-panel"><h2>Preview as a role</h2>
       <p class="meta">See Think Nest through each role’s eyes (their sidebar, home page and tabs) without creating test accounts. Only you see the preview, and you can exit it at any time.</p>
       <div class="pv-row"><label>Role <select id="pv-role">${PV.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label>
         <label id="pv-g" hidden>Grade <select id="pv-grade">${(S.grades || []).map(g => `<option>${SC_E(g)}</option>`).join('')}</select></label>
         <label id="pv-s" hidden>Subject <select id="pv-subj">${subs.map(x => `<option>${SC_E(x)}</option>`).join('')}</select></label>
-        <button type="button" class="btn btn-red" id="pv-go">👁️ Start preview</button></div></section>`);
+        <button type="button" class="btn btn-red" id="pv-go">Start preview</button></div></section>`);
     const r = document.getElementById('pv-role'), sync = () => { document.getElementById('pv-g').hidden = r.value !== 'coordinator'; document.getElementById('pv-s').hidden = r.value !== 'head_of_department'; };
     r.onchange = sync; sync();
     document.getElementById('pv-go').onclick = () => {
@@ -132,10 +132,10 @@ async function startSchool() {
         <div class="in-card"><span>👩‍🏫</span><b>${n(['teacher'])}</b><small>Teachers</small></div>
         <div class="in-card"><span>🎒</span><b>${n(['student'])}</b><small>Students</small></div>
         <div class="in-card"><span>🏫</span><b>${(cls || []).length}</b><small>Classes</small></div></section>
-      <section class="panel sc-check"><h2>🚀 Set up your school</h2>
+      <section class="panel sc-check"><h2>Set up your school</h2>
         ${steps.map(([done, t, go]) => `<button type="button" class="sc-step ${done ? 'done' : ''}" data-go="${go}"><span class="sc-tick" aria-hidden="true">${done ? '✓' : ''}</span><b>${t}</b><span class="sc-go">${done ? 'Done' : 'Start →'}</span></button>`).join('')}
         <p class="meta">Next, coming soon: bulk import of staff and students, the whole-school dashboard, report cycles and announcements.</p></section>
-      <section class="panel"><h2>🏫 Classes</h2>${(cls || []).length ? `<div class="in-scroll"><table class="ac-table"><thead><tr><th>Class</th><th>Grade</th><th>Class teacher</th><th>Students</th></tr></thead><tbody>
+      <section class="panel"><h2>Classes</h2>${(cls || []).length ? `<div class="in-scroll"><table class="ac-table"><thead><tr><th>Class</th><th>Grade</th><th>Class teacher</th><th>Students</th></tr></thead><tbody>
         ${cls.map(c => `<tr data-cls="${c.id}"><td><a href="group.html?id=${c.id}">${SC_E(c.name)}</a></td><td>${SC_E([c.grade, c.section].filter(Boolean).join(' ') || '–')}</td>
           <td>${canManage ? `<select class="sc-teach" aria-label="Class teacher for ${SC_E(c.name)}">${staff.some(p => p.user_id === c.teacher_id) ? '' : `<option value="">${SC_E(c.teacher || 'Choose…')}</option>`}${staff.map(p => `<option value="${p.user_id}" ${p.user_id === c.teacher_id ? 'selected' : ''}>${SC_E(p.full_name)}</option>`).join('')}</select>` : SC_E(c.teacher || '')}</td><td>${c.students}</td></tr>`).join('')}</tbody></table></div>`
         : '<p class="meta">No classes yet. Classes created by your school’s teachers will appear here.</p>'}</section>`;
@@ -143,7 +143,7 @@ async function startSchool() {
     pane().querySelectorAll('.sc-teach').forEach(sel => sel.onchange = async () => {
       if (!sel.value) return;
       const { error: er } = await db.rpc('school_set_class_teacher', { gid: Number(sel.closest('[data-cls]').dataset.cls), uid: sel.value });
-      if (er) return say(friendly(er)); say('✅ Class teacher saved.');
+      if (er) return say(friendly(er)); say('Class teacher saved.');
     });
   }
 
@@ -182,7 +182,7 @@ async function startSchool() {
     };
     const flags = w => [w.avg != null && w.avg < 60 ? `<span class="sc-flag gap">Scores ${w.avg}%</span>` : '', w.att != null && w.att < 80 ? `<span class="sc-flag att">Attendance ${w.att}%</span>` : '',
       w.done != null && w.done < 50 ? `<span class="sc-flag miss">Work done ${w.done}%</span>` : ''].join('');
-    pane().innerHTML = `${teacherMode ? '<p class="note">👩‍🏫 Showing <b>your classes</b> only.</p>' : scope.length ? `<p class="note">🔎 Showing your area: <b>${SC_E(scope.join(', '))}</b></p>` : ''}
+    pane().innerHTML = `${teacherMode ? '<p class="note">Showing <b>your classes</b> only.</p>' : scope.length ? `<p class="note">Showing your area: <b>${SC_E(scope.join(', '))}</b></p>` : ''}
       <section class="in-cards sc-cards sc-cards6">
         <div class="in-card"><span>🎯</span><b>${pc(T.avg)}</b><small>Average score</small></div>
         <div class="in-card"><span>📚</span><b>${pc(T.done)}</b><small>Work completed</small></div>
@@ -190,22 +190,22 @@ async function startSchool() {
         <div class="in-card"><span>🎒</span><b>${T.students || 0}</b><small>Students · ${T.classes || 0} classes</small></div>
         <div class="in-card ${T.support ? 'warn' : ''}"><span>🧡</span><b>${T.support || 0}</b><small>Need support</small></div>
         <div class="in-card"><span>✍️</span><b>${T.marking || 0}</b><small>To mark</small></div></section>
-      <section class="panel sc-chart-panel"><h2>📈 The last 10 weeks</h2>${chart()}</section>
-      <section class="panel in-steps"><h2>💡 Suggested next steps</h2>${steps.length ? steps.slice(0, 6).map(s => `<article class="in-step"><span class="in-step-ic">${s[0]}</span><div><b>${SC_E(s[1])}</b><p>${SC_E(s[2])}</p></div></article>`).join('')
-          : '<p class="meta">Suggestions appear once teachers link courses to their classes and students complete work. 🌱</p>'}</section>
-      <section class="panel"><div class="in-head"><h2>🏫 Classes</h2>${C.length ? '<button type="button" class="pill pill-soft" id="sc-csv">⬇ Download CSV</button>' : ''}</div>
+      <section class="panel sc-chart-panel"><h2>The last 10 weeks</h2>${chart()}</section>
+      <section class="panel in-steps"><h2>Suggested next steps</h2>${steps.length ? steps.slice(0, 6).map(s => `<article class="in-step"><span class="in-step-ic">${s[0]}</span><div><b>${SC_E(s[1])}</b><p>${SC_E(s[2])}</p></div></article>`).join('')
+          : '<p class="meta">Suggestions appear once teachers link courses to their classes and students complete work.</p>'}</section>
+      <section class="panel"><div class="in-head"><h2>Classes</h2>${C.length ? '<button type="button" class="pill pill-soft" id="sc-csv">Download CSV</button>' : ''}</div>
         ${C.length ? `<div class="in-scroll"><table class="ac-table sc-dtable"><thead><tr><th>Class</th><th>Teacher</th><th>Students</th><th>Average</th><th>Completed</th><th>Attendance</th><th>Gaps</th><th>Need support</th><th>To mark</th></tr></thead><tbody>
           ${C.map(c => `<tr><td><button type="button" class="link-btn sc-drill" data-gid="${c.id}" data-cid="${c.course_id || ''}" data-name="${SC_E(c.name)}">${SC_E(c.name)}</button>${c.course_id ? '' : '<br><small class="meta">No course linked yet</small>'}</td>
             <td>${SC_E(c.teacher || '–')}</td><td>${c.students}</td><td class="in-c ${band(c.avg)}">${pc(c.avg)}</td><td>${pc(c.done)}</td><td class="${c.att != null && c.att < 85 ? 'sc-low' : ''}">${pc(c.att)}</td>
             <td>${c.gaps || 0}</td><td>${c.support || 0}</td><td>${c.marking || 0}</td></tr>`).join('')}</tbody></table></div>` : '<p class="meta">No classes yet.</p>'}
         <div id="sc-drill"></div></section>
       <div class="sc-two-col">
-        <section class="panel"><h2>🎯 Weakest objectives</h2>${O.length ? `<div class="in-objs">${O.slice(0, 8).map(o => `<div class="in-obj ${band(o.avg)}"><div class="in-obj-top"><b>${SC_E(o.objective)}</b><span class="in-tag">${o.avg}%</span></div>
+        <section class="panel"><h2>Weakest objectives</h2>${O.length ? `<div class="in-objs">${O.slice(0, 8).map(o => `<div class="in-obj ${band(o.avg)}"><div class="in-obj-top"><b>${SC_E(o.objective)}</b><span class="in-tag">${o.avg}%</span></div>
             <div class="in-bar"><i style="width:${o.avg}%"></i></div><span class="meta">${SC_E([o.grade, o.subject].filter(Boolean).join(' · '))} · ${o.results} results · ${o.classes} class${o.classes === 1 ? '' : 'es'}</span></div>`).join('')}</div>`
           : '<p class="meta">Objectives appear once marked work is linked to learning objectives.</p>'}</section>
         <section class="panel"><h2>⚠️ Early warning list</h2>${Wt.length ? `<div class="in-scroll"><table class="ac-table"><thead><tr><th>Student</th><th>Class</th><th>Why</th></tr></thead><tbody>
             ${Wt.map(w => `<tr><td><b>${SC_E(w.name)}</b></td><td>${SC_E(w.class)}</td><td>${flags(w)}</td></tr>`).join('')}</tbody></table></div>`
-          : '<p class="meta">No students flagged. 🎉</p>'}</section></div>`;
+          : '<p class="meta">No students flagged.</p>'}</section></div>`;
     const csvB = document.getElementById('sc-csv');
     if (csvB) csvB.onclick = () => {
       const rows = [['Class', 'Teacher', 'Students', 'Average %', 'Completed %', 'Attendance %', 'Gap objectives', 'Need support', 'To mark']].concat(C.map(c => [c.name, c.teacher || '', c.students, c.avg ?? '', c.done ?? '', c.att ?? '', c.gaps || 0, c.support || 0, c.marking || 0]));
@@ -214,7 +214,7 @@ async function startSchool() {
     };
     pane().querySelectorAll('.sc-drill').forEach(b => b.onclick = () => {
       const box = document.getElementById('sc-drill');
-      box.innerHTML = `<div class="sc-drill-head"><h3>📊 ${SC_E(b.dataset.name)}</h3><button type="button" class="link-btn" id="sc-drill-x">✕ Close</button></div><div id="sc-drill-in" class="insights"></div>`;
+      box.innerHTML = `<div class="sc-drill-head"><h3>${SC_E(b.dataset.name)}</h3><button type="button" class="link-btn" id="sc-drill-x">✕ Close</button></div><div id="sc-drill-in" class="insights"></div>`;
       document.getElementById('sc-drill-x').onclick = () => { box.innerHTML = ''; };
       const inBox = document.getElementById('sc-drill-in');
       if (!b.dataset.cid) inBox.innerHTML = '<p class="meta">This class has no course linked yet, so there’s no work to analyse. Its class teacher can link a course in the class’s 📊 Insights tab.</p>';
@@ -235,7 +235,7 @@ async function startSchool() {
     if (!rcSel || !list.some(c => c.id === rcSel)) rcSel = (list.find(c => c.status === 'open') || list[0] || {}).id || null;
     const fmt = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
     const term0 = ((S.terms || [])[0] || 'Term 1');
-    pane().innerHTML = `<section class="panel sc-cycles"><div class="in-head"><h2>📝 Report cycles</h2>${canCycle ? '<button type="button" class="btn btn-red" id="rc-new-open">➕ Open a report cycle</button>' : ''}</div>
+    pane().innerHTML = `<section class="panel sc-cycles"><div class="in-head"><h2>Report cycles</h2>${canCycle ? '<button type="button" class="btn btn-red" id="rc-new-open">➕ Open a report cycle</button>' : ''}</div>
         <form class="sc-cyform" id="rc-form" hidden>
           <label>Title <input type="text" name="title" maxlength="80" required value="${SC_E(term0 + ' Report ' + (S.academic_year || ''))}"></label>
           <label>Deadline for teachers <input type="date" name="deadline"></label>
@@ -246,7 +246,7 @@ async function startSchool() {
           <label class="remember"><input type="checkbox" name="approval" checked> Leaders approve reports before they go to families</label>
           <div class="ca-bar"><button type="button" class="link-btn" id="rc-form-x">Cancel</button><button class="btn btn-red">Open cycle and tell teachers</button></div></form>
         ${list.length ? `<div class="sc-cylist">${list.map(c => `<button type="button" class="sc-cy ${c.id === rcSel ? 'on' : ''}" data-cy="${c.id}"><b>${SC_E(c.title)}</b>
-            <small>${c.status === 'released' ? '✅ Released ' + fmt((c.released_at || '').slice(0, 10)) : c.deadline ? '⏰ Deadline ' + fmt(c.deadline) : 'Open'}${c.scale === '1-7' ? ' · Levels 1–7' : ''}${c.needs_approval ? ' · Approval' : ''}</small></button>`).join('')}</div>`
+            <small>${c.status === 'released' ? 'Released ' + fmt((c.released_at || '').slice(0, 10)) : c.deadline ? 'Deadline ' + fmt(c.deadline) : 'Open'}${c.scale === '1-7' ? ' · Levels 1–7' : ''}${c.needs_approval ? ' · Approval' : ''}</small></button>`).join('')}</div>`
           : `<p class="meta">No report cycles yet. ${canCycle ? 'Open one to ask every class teacher to write their reports.' : 'Your principal or a coordinator can open one.'}</p>`}
       </section><section id="rc-cycle"></section>`;
     const f = document.getElementById('rc-form'), nb = document.getElementById('rc-new-open');
@@ -259,7 +259,7 @@ async function startSchool() {
         cscale: f.querySelector('input[name=scale]:checked').value, cextra: f.extra.value.trim(), capproval: f.approval.checked });
       b.disabled = false;
       if (er) return say(/duplicate|unique/i.test(er.message || '') ? 'A report cycle with this title already exists.' : friendly(er));
-      rcSel = id; say('📝 Report cycle opened. Every class teacher has been told.'); reports();
+      rcSel = id; say('Report cycle opened. Every class teacher has been told.'); reports();
     };
     pane().querySelectorAll('[data-cy]').forEach(b => b.onclick = () => { rcSel = Number(b.dataset.cy); reports(); });
     if (rcSel) cycleView(list.find(c => c.id === rcSel));
@@ -272,27 +272,27 @@ async function startSchool() {
     const students = sum('students'), sub = sum('submitted'), app = sum('approved'), pub = sum('published'), ret = sum('returned'), dr = sum('draft');
     const releasable = cy.needs_approval ? app : sum('draft');
     box.innerHTML = `<section class="panel"><div class="in-head"><h2>${SC_E(cy.title)}</h2>
-        <div class="sc-cy-acts">${cy.status !== 'released' ? '<button type="button" class="pill pill-soft" id="rc-remind">🔔 Remind teachers</button>' : ''}
-          ${canCycle && app ? `<button type="button" class="btn btn-red" id="rc-release">📤 Release ${app} approved report${app === 1 ? '' : 's'}</button>` : ''}</div></div>
-      <div class="sc-prev-sum"><span>🎒 ${students} students</span><span>✏️ ${dr} draft</span><span class="${sub ? 'warn' : ''}">⏳ ${sub} waiting for approval</span><span>↩ ${ret} returned</span><span class="good">✅ ${app} approved</span><span>📤 ${pub} released</span></div>
+        <div class="sc-cy-acts">${cy.status !== 'released' ? '<button type="button" class="pill pill-soft" id="rc-remind">Remind teachers</button>' : ''}
+          ${canCycle && app ? `<button type="button" class="btn btn-red" id="rc-release">Release ${app} approved report${app === 1 ? '' : 's'}</button>` : ''}</div></div>
+      <div class="sc-prev-sum"><span>${students} students</span><span>${dr} draft</span><span class="${sub ? 'warn' : ''}">${sub} waiting for approval</span><span>↩ ${ret} returned</span><span class="good">${app} approved</span><span>${pub} released</span></div>
       <div class="sc-bar big"><i style="width:${students ? Math.round(100 * (app + pub) / students) : 0}%"></i></div>
       ${R.length ? `<div class="in-scroll"><table class="ac-table sc-dtable"><thead><tr><th>Class</th><th>Teacher</th><th>Students</th><th>Draft</th><th>Waiting</th><th>Returned</th><th>Approved</th><th>Released</th><th></th></tr></thead><tbody>
         ${R.map(r => `<tr data-g="${r.group_id}" data-name="${SC_E(r.class_name)}"><td><b>${SC_E(r.class_name)}</b></td><td>${SC_E(r.teacher || '–')}</td><td>${r.students}</td><td>${r.draft}</td>
           <td class="${r.submitted ? 'sc-low' : ''}">${r.submitted}</td><td>${r.returned}</td><td>${r.approved}</td><td>${r.published}</td>
-          <td><div class="sc-row-acts"><button type="button" class="pill pill-soft" data-rv>👀 Review</button>${r.submitted ? '<button type="button" class="link-btn" data-all>✅ Approve all</button>' : ''}</div></td></tr>`).join('')}</tbody></table></div>` : '<p class="meta">No classes in your area yet.</p>'}
+          <td><div class="sc-row-acts"><button type="button" class="pill pill-soft" data-rv>Review</button>${r.submitted ? '<button type="button" class="link-btn" data-all>Approve all</button>' : ''}</div></td></tr>`).join('')}</tbody></table></div>` : '<p class="meta">No classes in your area yet.</p>'}
       <div id="rc-review"></div></section>`;
     const rem = document.getElementById('rc-remind');
-    if (rem) rem.onclick = async () => { const { data: n, error: er } = await db.rpc('remind_report_cycle', { cid: cy.id }); if (er) return say(friendly(er)); say(n ? `🔔 Reminder sent to ${n} teacher${n === 1 ? '' : 's'}.` : 'Every class is finished. 🎉'); };
+    if (rem) rem.onclick = async () => { const { data: n, error: er } = await db.rpc('remind_report_cycle', { cid: cy.id }); if (er) return say(friendly(er)); say(n ? `Reminder sent to ${n} teacher${n === 1 ? '' : 's'}.` : 'Every class is finished.'); };
     const rel = document.getElementById('rc-release');
     if (rel) rel.onclick = async () => {
       if (!confirm(`Release ${app} approved report${app === 1 ? '' : 's'} to students and parents? They’ll get a notification and an email. Released reports can no longer be changed.`)) return;
       rel.disabled = true; const { data: n, error: er } = await db.rpc('release_report_cycle', { cid: cy.id }); rel.disabled = false;
-      if (er) return say(friendly(er)); say(`📤 ${n} report${n === 1 ? '' : 's'} released to families.`); reports();
+      if (er) return say(friendly(er)); say(`${n} report${n === 1 ? '' : 's'} released to families.`); reports();
     };
     box.querySelectorAll('[data-all]').forEach(b => b.onclick = async () => {
       const tr = b.closest('[data-g]'); if (!confirm(`Approve every waiting report in ${tr.dataset.name}?`)) return;
       const { data: n, error: er } = await db.rpc('approve_class_reports', { cid: cy.id, gid: Number(tr.dataset.g) });
-      if (er) return say(friendly(er)); say(`✅ ${n} report${n === 1 ? '' : 's'} approved.`); cycleView(cy);
+      if (er) return say(friendly(er)); say(`${n} report${n === 1 ? '' : 's'} approved.`); cycleView(cy);
     });
     box.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { const tr = b.closest('[data-g]'); reviewClass(cy, Number(tr.dataset.g), tr.dataset.name); });
   }
@@ -301,11 +301,11 @@ async function startSchool() {
     const { data, error } = await db.rpc('cycle_reports', { cid: cy.id, gid, only_status: null });
     if (error) { box.innerHTML = `<p class="empty">${SC_E(friendly(error))}</p>`; return; }
     const L = data || [];
-    const chip = st => ({ draft: '✏️ Draft', ready: '✅ Ready', submitted: '⏳ Waiting', returned: '↩ Returned', approved: '✅ Approved', published: '📤 Released' })[st] || st;
-    box.innerHTML = `<div class="sc-drill-head"><h3>👀 ${SC_E(cname)}</h3><span><button type="button" class="pill pill-soft" id="rc-print-cls">🖨️ Print this class</button> <button type="button" class="link-btn" id="rc-rv-x">✕ Close</button></span></div>
+    const chip = st => ({ draft: 'Draft', ready: 'Ready', submitted: 'Waiting', returned: '↩ Returned', approved: 'Approved', published: 'Released' })[st] || st;
+    box.innerHTML = `<div class="sc-drill-head"><h3>${SC_E(cname)}</h3><span><button type="button" class="pill pill-soft" id="rc-print-cls">Print this class</button> <button type="button" class="link-btn" id="rc-rv-x">✕ Close</button></span></div>
       ${L.length ? `<div class="in-scroll"><table class="ac-table"><thead><tr><th>Student</th><th>Status</th><th></th></tr></thead><tbody>
         ${L.map((r, i) => `<tr data-i="${i}"><td><b>${SC_E(r.student_name)}</b>${r.leader_note ? `<br><small class="rc-note">“${SC_E(r.leader_note)}”</small>` : ''}</td><td>${chip(r.status)}</td>
-          <td><div class="sc-row-acts"><button type="button" class="pill pill-soft" data-read>📖 Read</button>${r.status === 'submitted' || r.status === 'ready' ? '<button type="button" class="link-btn" data-ok>✅ Approve</button><button type="button" class="link-btn" data-back>↩ Return</button>' : ''}</div></td></tr>`).join('')}</tbody></table></div>`
+          <td><div class="sc-row-acts"><button type="button" class="pill pill-soft" data-read>Read</button>${r.status === 'submitted' || r.status === 'ready' ? '<button type="button" class="link-btn" data-ok>Approve</button><button type="button" class="link-btn" data-back>↩ Return</button>' : ''}</div></td></tr>`).join('')}</tbody></table></div>`
         : '<p class="meta">No reports written for this class yet.</p>'}
       <div id="rc-read"></div>`;
     document.getElementById('rc-rv-x').onclick = () => { box.innerHTML = ''; };
@@ -315,13 +315,13 @@ async function startSchool() {
       let note = '';
       if (!ok) { note = prompt(`What should the teacher change in ${r.student_name}’s report?`, ''); if (note === null) return; }
       const { error: er } = await db.rpc('review_report', { rid: r.id, ok, note });
-      if (er) return say(friendly(er)); say(ok ? '✅ Approved.' : '↩ Returned to the teacher with your note.'); reviewClass(cy, gid, cname); cycleView(cy);
+      if (er) return say(friendly(er)); say(ok ? 'Approved.' : '↩ Returned to the teacher with your note.'); reviewClass(cy, gid, cname); cycleView(cy);
     };
     box.querySelectorAll('[data-i]').forEach(tr => {
       const r = L[Number(tr.dataset.i)];
       const rd = tr.querySelector('[data-read]'); if (rd) rd.onclick = () => {
         const v = document.getElementById('rc-read');
-        v.innerHTML = `<div class="sc-read">${rcReportHtml(meta(r))}${r.status === 'submitted' || r.status === 'ready' ? `<div class="ca-bar sc-read-acts"><button type="button" class="btn btn-white outline" data-rback>↩ Return with a note</button><button type="button" class="btn btn-red" data-rok>✅ Approve</button></div>` : ''}</div>`;
+        v.innerHTML = `<div class="sc-read">${rcReportHtml(meta(r))}${r.status === 'submitted' || r.status === 'ready' ? `<div class="ca-bar sc-read-acts"><button type="button" class="btn btn-white outline" data-rback>↩ Return with a note</button><button type="button" class="btn btn-red" data-rok>Approve</button></div>` : ''}</div>`;
         const o = v.querySelector('[data-rok]'); if (o) o.onclick = () => act(r, true);
         const k = v.querySelector('[data-rback]'); if (k) k.onclick = () => act(r, false);
         v.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -338,10 +338,10 @@ async function startSchool() {
     pane().innerHTML = '<p class="empty">Loading…</p>';
     const [{ data: sent, error }, { data: cls }] = await Promise.all([db.rpc('school_announcements', { sid }), db.rpc('school_classes', { sid })]);
     if (error) { pane().innerHTML = `<p class="empty">${SC_E(/school_announcements|function/.test(error.message || '') ? 'Run database update 61 to use announcements.' : friendly(error))}</p>`; return; }
-    const AUD = [['all', '🏫 Whole school'], ['staff', '👩‍🏫 All staff'], ['parents', '👪 All parents'], ['students', '🎒 All students'], ['grade', '🎓 One grade'], ['class', '🏫 One class']];
+    const AUD = [['all', 'Whole school'], ['staff', 'All staff'], ['parents', 'All parents'], ['students', 'All students'], ['grade', 'One grade'], ['class', 'One class']];
     const audLabel = a => a.audience === 'grade' ? '🎓 ' + (a.target || '') : a.audience === 'class' ? '🏫 ' + (((cls || []).find(c => String(c.id) === a.target) || {}).name || 'A class') : (AUD.find(x => x[0] === a.audience) || ['', ''])[1];
     const L = sent || [];
-    pane().innerHTML = `<form class="panel sc-an-form" id="an-form"><h2>📣 New announcement</h2>
+    pane().innerHTML = `<form class="panel sc-an-form" id="an-form"><h2>New announcement</h2>
         <label>Title <input type="text" name="title" maxlength="120" required placeholder="e.g. Sports Day is on Thursday 20 November"></label>
         <label>Message <textarea name="body" rows="6" maxlength="4000" required placeholder="Write your message. You can add links, e.g. to a form or a newsletter."></textarea></label>
         <div class="sc-an-row"><label>Who is it for? <select name="aud">${AUD.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label>
@@ -350,10 +350,10 @@ async function startSchool() {
           <span class="sc-reach" id="an-reach"></span></div>
         <label class="remember"><input type="checkbox" name="pin"> 📌 Pin to the top</label>
         <label class="remember"><input type="checkbox" name="email"> 📧 Also send by email <small class="meta" id="an-email-note"></small></label>
-        <div class="ca-bar"><span class="meta">Everyone it’s for gets a 🔔 notification straight away.</span><button class="btn btn-red">📣 Post announcement</button></div></form>
-      <section class="panel"><h2>📬 Sent announcements</h2>${L.length ? L.map(a => `<article class="sc-an" data-an="${a.id}">
+        <div class="ca-bar"><span class="meta">Everyone it’s for gets a 🔔 notification straight away.</span><button class="btn btn-red">Post announcement</button></div></form>
+      <section class="panel"><h2>Sent announcements</h2>${L.length ? L.map(a => `<article class="sc-an" data-an="${a.id}">
           <div class="sc-an-head"><div><b>${a.pinned ? '📌 ' : ''}${SC_E(a.title)}</b><span class="meta">${SC_E(audLabel(a))} · ${new Date(a.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })} · ${SC_E(a.author_name || '')}${a.emailed ? ' · 📧 emailed' : ''}</span></div>
-            <div class="sc-an-acts"><button type="button" class="link-btn" data-pin>${a.pinned ? 'Unpin' : '📌 Pin'}</button><button type="button" class="link-btn danger" data-del>Delete</button></div></div>
+            <div class="sc-an-acts"><button type="button" class="link-btn" data-pin>${a.pinned ? 'Unpin' : 'Pin'}</button><button type="button" class="link-btn danger" data-del>Delete</button></div></div>
           <p class="sc-an-body">${SC_E(a.body).replace(/\n/g, '<br>')}</p>
           <div class="sc-an-read"><div class="sc-bar"><i style="width:${a.reach ? Math.round(100 * a.reads / a.reach) : 0}%"></i></div><span class="meta">✓ Read by <b>${a.reads}</b> of ${a.reach}</span></div></article>`).join('')
         : '<p class="meta">Nothing sent yet.</p>'}</section>`;
@@ -364,7 +364,7 @@ async function startSchool() {
       f.querySelectorAll('.sc-an-t').forEach(x => { x.hidden = x.dataset.t !== f.aud.value; });
       const el = document.getElementById('an-reach'); el.textContent = 'Counting…';
       const { data: n, error: er } = await db.rpc('announcement_reach', { sid, aud: f.aud.value, atarget: target() });
-      reachN = er ? 0 : (n || 0); el.innerHTML = er ? '' : `👥 Reaches <b>${reachN}</b> ${reachN === 1 ? 'person' : 'people'}`;
+      reachN = er ? 0 : (n || 0); el.innerHTML = er ? '' : `Reaches <b>${reachN}</b> ${reachN === 1 ? 'person' : 'people'}`;
       document.getElementById('an-email-note').textContent = reachN > 300 ? `(${reachN} emails: email works best for smaller groups, as the email service sends about 500 a day)` : '';
     };
     f.aud.onchange = reach; f.grade.onchange = reach; f.cls.onchange = reach; reach();
@@ -376,7 +376,7 @@ async function startSchool() {
       const { data: n, error: er } = await db.rpc('post_announcement', { sid, atitle: f.title.value.trim(), abody: f.body.value.trim(), aud: f.aud.value, atarget: target(), apin: f.pin.checked, aemail: f.email.checked });
       b.disabled = false;
       if (er) return say(friendly(er));
-      say(`📣 Posted. ${n} ${n === 1 ? 'person has' : 'people have'} been notified.`); announce();
+      say(`Posted. ${n} ${n === 1 ? 'person has' : 'people have'} been notified.`); announce();
     };
     pane().querySelectorAll('[data-an]').forEach(card => {
       const id = Number(card.dataset.an), a = L.find(x => x.id === id);
@@ -396,7 +396,7 @@ async function startSchool() {
       const map = (cm && cm.curriculum_map) || {}, all = Object.keys(map).filter(k => map[k] !== 'none'), mine = S.scope_subjects || [];
       let holder = document.getElementById('cv-mine-holder');
       if (!holder) { holder = document.createElement('div'); holder.id = 'cv-mine-holder'; pane().before(holder); }
-      holder.innerHTML = `<section class="panel cv-mine"><div class="in-head"><h2>${mine.length ? '📚 My subject' : '📚 Which subject do you coordinate?'}</h2><span class="meta">Choose the subject(s) you coordinate. Your coverage, subject plans and observations follow this choice.</span></div>
+      holder.innerHTML = `<section class="panel cv-mine"><div class="in-head"><h2>${mine.length ? 'My subject' : 'Which subject do you coordinate?'}</h2><span class="meta">Choose the subject(s) you coordinate. Your coverage, subject plans and observations follow this choice.</span></div>
         <div class="pl-chips">${all.map(x => `<label class="sc-chip"><input type="checkbox" value="${SC_E(x)}" data-cvs ${mine.includes(x) ? 'checked' : ''}><span>${SC_E(x)}</span></label>`).join('') || '<span class="meta">The school hasn’t set its curriculum subjects yet.</span>'}</div>
         <div class="ca-bar"><button type="button" class="btn btn-red" id="cv-save">Save my subject</button></div></section>`;
       holder.querySelector('#cv-save').onclick = async () => {
@@ -404,10 +404,10 @@ async function startSchool() {
         if (window.TN_PREVIEW) {   // previewing: change the preview, not an account
           const pv = Object.assign({}, window.TN_PREVIEW, { subjects: subs, label: 'Subject coordinator (' + subs.join(', ') + ')' }); delete pv.name;
           sessionStorage.setItem('tn_preview', JSON.stringify(pv)); window.TN_PREVIEW = Object.assign(window.TN_PREVIEW, { subjects: subs, label: pv.label });
-          S.scope_subjects = subs; say('📚 Preview updated: ' + subs.join(', ') + '.'); location.reload(); return;
+          S.scope_subjects = subs; say('Preview updated: ' + subs.join(', ') + '.'); location.reload(); return;
         }
         const { error: er } = await db.rpc('set_my_subjects', { sid, subs }); if (er) return say(/set_my_subjects|function/.test(er.message || '') ? 'This needs database update 77.' : friendly(er));
-        S.scope_subjects = subs; say('📚 Saved. Coverage now shows ' + subs.join(', ') + '.'); coverage();
+        S.scope_subjects = subs; say('Saved. Coverage now shows ' + subs.join(', ') + '.'); coverage();
       };
       if (!mine.length) { pane().innerHTML = '<p class="meta">Choose your subject above to see its coverage across every grade.</p>'; return; }
     }
@@ -423,7 +423,7 @@ async function startSchool() {
         <div class="in-card"><span>🟡</span><b>${tot.total ? Math.round(100 * tot.taught / tot.total) : 0}%</b><small>Taught</small></div>
         <div class="in-card"><span>🟢</span><b>${tot.total ? Math.round(100 * tot.assessed / tot.total) : 0}%</b><small>Assessed</small></div>
         <div class="in-card"><span>⚪</span><b>${tot.total - tot.taught}</b><small>Not covered yet</small></div></section>
-      <section class="panel"><div class="in-head"><h2>🗺️ Coverage by grade and subject</h2>${teacherMode ? '<span class="meta">Your grades, from your own courses</span>' : canManage ? '<button type="button" class="link-btn" id="cv-set">⚙️ Curriculum for each subject</button>' : S.my_role === 'head_of_department' ? '<span class="meta">Your subject, in every grade</span>' : myGrades.length ? `<span class="meta">Your grade level: ${SC_E(myGrades.join(', '))}</span>` : ''}</div>
+      <section class="panel"><div class="in-head"><h2>Coverage by grade and subject</h2>${teacherMode ? '<span class="meta">Your grades, from your own courses</span>' : canManage ? '<button type="button" class="link-btn" id="cv-set">⚙️ Curriculum for each subject</button>' : S.my_role === 'head_of_department' ? '<span class="meta">Your subject, in every grade</span>' : myGrades.length ? `<span class="meta">Your grade level: ${SC_E(myGrades.join(', '))}</span>` : ''}</div>
         ${O.length ? `<div class="in-scroll"><table class="sc-cov"><thead><tr><th>Grade</th>${subjects.map(sj => `<th>${SC_E(sj)}</th>`).join('')}</tr></thead><tbody>
           ${grades.map(g => `<tr><th>${SC_E(g)}</th>${subjects.map(sj => { const x = cell(g, sj); if (!x) return '<td></td>';
             if (!x.total) return `<td><button type="button" class="sc-cv empty" data-g="${SC_E(g)}" data-s="${SC_E(sj)}"><small>No objectives yet</small></button></td>`;
@@ -448,9 +448,9 @@ async function startSchool() {
       const shown = L.filter(o => !filter || st(o)[0] === filter), topics = [...new Set(shown.map(o => o.topic))];
       const n = k => L.filter(o => st(o)[0] === k).length;
       box.innerHTML = `<section class="panel"><div class="sc-drill-head"><h2>${SC_E(g)} · ${SC_E(sj)} <small class="meta">${SC_E(CUR_NAMES[d.curriculum] || d.curriculum)} · ${d.courses} course${d.courses === 1 ? '' : 's'}</small></h2>
-          <span><button type="button" class="pill pill-soft" id="cv-csv">⬇ CSV</button> <button type="button" class="link-btn" id="cv-x">✕ Close</button></span></div>
+          <span><button type="button" class="pill pill-soft" id="cv-csv">CSV</button> <button type="button" class="link-btn" id="cv-x">✕ Close</button></span></div>
         <div class="feed-filter sc-cv-f">${[['', 'All ' + L.length], ['n', '⚪ Not covered ' + n('n')], ['p', '🔵 Planned ' + n('p')], ['t', '🟡 Taught ' + n('t')], ['a', '🟢 Assessed ' + n('a')]].map(([k, l]) => `<button type="button" class="chip ${filter === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
-        ${!L.length ? '<p class="meta">There are no objectives for this grade and subject yet. Teachers can add the school’s own objectives when they create lessons (🎯 objective chooser → add your own).</p>' : ''}
+        ${!L.length ? '<p class="meta">There are no objectives for this grade and subject yet. Teachers can add the school’s own objectives when they create lessons (objective chooser → add your own).</p>' : ''}
         ${!d.courses && L.length ? '<p class="note">No courses for this grade and subject yet. When teachers create courses with this grade and subject, their lessons and activities count here.</p>' : ''}
         ${topics.map(tp => `<h3 class="sc-h3">${SC_E(tp)}</h3><div class="sc-cv-list">${shown.filter(o => o.topic === tp).map(o => { const s2 = st(o);
           return `<div class="sc-cv-row ${s2[0]}"><span class="sc-cv-st">${s2[1]}</span><div><b>${SC_E(o.text)}</b>${o.own ? ' <small class="meta">· school objective</small>' : ''}
@@ -479,12 +479,12 @@ async function startSchool() {
     ['PS6', 'Leadership and management', [['6.3', 'Partnerships with parents and the community']]]];
   async function evidence() {
     const y = new Date().getFullYear(), m = new Date().getMonth(), yearStart = (m >= 7 ? y : y - 1) + '-08-15', today = new Date().toISOString().slice(0, 10);
-    pane().innerHTML = `<section class="panel ev-pick"><h2>📂 Inspection evidence packs</h2>
+    pane().innerHTML = `<section class="panel ev-pick"><h2>Inspection evidence packs</h2>
       <p class="meta">Choose the indicators. Think Nest gathers your school’s data for each one into an editable Word document, ready to add to your SEF evidence. Evidence is about students and processes: it contains no staff or student names, and no target judgements.</p>
       ${EV.map(([ps, name, list]) => `<fieldset class="ev-ps"><legend>${ps}: ${SC_E(name)}</legend>${list.map(([c, l]) => `<label class="sc-chip"><input type="checkbox" value="${c}" checked><span>${c} ${SC_E(l)}</span></label>`).join('')}</fieldset>`).join('')}
       <div class="ev-row"><label>From <input type="date" id="ev-from" value="${yearStart}"></label><label>To <input type="date" id="ev-to" value="${today}"></label>
         <button type="button" class="link-btn" id="ev-all">Select all</button><button type="button" class="link-btn" id="ev-none">Clear</button></div>
-      <div class="ca-bar"><span class="meta" id="ev-status"></span><span><button type="button" class="btn btn-white outline" id="ev-prev">👀 Preview</button> <button type="button" class="btn btn-red" id="ev-word">⬇ Download Word</button></span></div></section>
+      <div class="ca-bar"><span class="meta" id="ev-status"></span><span><button type="button" class="btn btn-white outline" id="ev-prev">Preview</button> <button type="button" class="btn btn-red" id="ev-word">Download Word</button></span></div></section>
       <section id="ev-preview"></section>`;
     document.getElementById('ev-all').onclick = () => pane().querySelectorAll('.ev-ps input').forEach(x => x.checked = true);
     document.getElementById('ev-none').onclick = () => pane().querySelectorAll('.ev-ps input').forEach(x => x.checked = false);
@@ -492,7 +492,7 @@ async function startSchool() {
       const codes = [...pane().querySelectorAll('.ev-ps input:checked')].map(x => x.value);
       if (!codes.length) { say('Choose at least one indicator.'); return null; }
       const from = document.getElementById('ev-from').value || yearStart, to = document.getElementById('ev-to').value || today;
-      const st = document.getElementById('ev-status'); st.textContent = '⏳ Gathering your school’s data…';
+      const st = document.getElementById('ev-status'); st.textContent = 'Gathering your school’s data…';
       const call = (fn, args) => db.rpc(fn, args).then(r => r.error ? null : r.data, () => null);
       const [dash, obs, cov, inc, wb, ppl, cys, anns] = await Promise.all([call('school_dashboard', { sid }), call('obs_summary', { sid, since: from }), call('school_coverage_overview', { sid }),
         call('inclusion_overview', { sid }), call('wellbeing_overview', { sid, gid: null }), call('school_people', { sid }), call('school_report_cycles', { sid }), call('school_announcements', { sid })]);
@@ -507,7 +507,7 @@ async function startSchool() {
       const html = await build(); if (!html) return;
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/msword' }));
       a.download = `SEF-evidence-${S.name.replace(/[^\w]+/g, '-')}-${new Date().toISOString().slice(0, 10)}.doc`; document.body.appendChild(a); a.click(); a.remove();
-      say('⬇ Downloaded. Open it in Word to add photos and comments.');
+      say('Downloaded. Open it in Word to add photos and comments.');
     };
   }
   function evDoc(codes, from, to, D) {
@@ -597,9 +597,9 @@ async function startSchool() {
     const sum = k => taken.reduce((a, c) => a + Number(c[k] || 0), 0), marked = sum('present') + sum('late') + sum('absent') + sum('excused');
     const rate = marked - sum('excused') ? Math.round(100 * (sum('present') + sum('late')) / (marked - sum('excused'))) : null;
     const dLabel = new Date(atDay + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-    const ST = { absent: ['gap', '❌ Absent'], late: ['att', '⏰ Late'], excused: ['miss', '📝 Excused'], present: ['ok', '✅ Present'] };
+    const ST = { absent: ['gap', 'Absent'], late: ['att', 'Late'], excused: ['miss', 'Excused'], present: ['ok', 'Present'] };
     pane().innerHTML = `<div class="at-head"><label>Day <input type="date" id="at-day" value="${atDay}" max="${new Date().toISOString().slice(0, 10)}"></label><b>${dLabel}</b>
-        ${notYet.length && !teacherMode ? `<button type="button" class="pill pill-soft" id="at-remind">🔔 Remind ${notYet.length} teacher${notYet.length === 1 ? '' : 's'}</button>` : ''}</div>
+        ${notYet.length && !teacherMode ? `<button type="button" class="pill pill-soft" id="at-remind">Remind ${notYet.length} teacher${notYet.length === 1 ? '' : 's'}</button>` : ''}</div>
       <section class="in-cards sc-cards sc-cards6">
         <div class="in-card ${notYet.length ? 'warn' : ''}"><span>📋</span><b>${taken.length}/${C.length}</b><small>Registers taken</small></div>
         <div class="in-card"><span>🎯</span><b>${rate == null ? '–' : rate + '%'}</b><small>Attendance</small></div>
@@ -607,25 +607,25 @@ async function startSchool() {
         <div class="in-card"><span>⏰</span><b>${sum('late')}</b><small>Late</small></div>
         <div class="in-card"><span>❌</span><b>${sum('absent')}</b><small>Absent</small></div>
         <div class="in-card"><span>📝</span><b>${sum('excused')}</b><small>Excused</small></div></section>
-      <section class="panel"><h2>🏫 Registers</h2>${C.length ? `<div class="in-scroll"><table class="ac-table sc-dtable"><thead><tr><th>Class</th><th>Teacher</th><th>Register</th><th>Present</th><th>Late</th><th>Absent</th><th>Excused</th><th></th></tr></thead><tbody>
+      <section class="panel"><h2>Registers</h2>${C.length ? `<div class="in-scroll"><table class="ac-table sc-dtable"><thead><tr><th>Class</th><th>Teacher</th><th>Register</th><th>Present</th><th>Late</th><th>Absent</th><th>Excused</th><th></th></tr></thead><tbody>
         ${C.map(c => `<tr data-g="${c.id}" data-name="${SC_E(c.name)}"><td><b>${SC_E(c.name)}</b></td><td>${SC_E(c.teacher || '–')}</td>
           <td>${c.taken ? `<span class="rc-st ok">✓ Taken${c.marked_at ? ' ' + new Date(c.marked_at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : ''}</span>` : c.students ? '<span class="rc-st ret">Not yet</span>' : '<span class="meta">No students</span>'}</td>
           <td>${c.taken ? c.present : '–'}</td><td>${c.taken ? c.late : '–'}</td><td class="${c.absent ? 'sc-low' : ''}">${c.taken ? c.absent : '–'}</td><td>${c.taken ? c.excused : '–'}</td>
-          <td>${c.taken ? '<button type="button" class="pill pill-soft" data-reg>👀 Register</button>' : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="meta">No classes in your area yet.</p>'}
+          <td>${c.taken ? '<button type="button" class="pill pill-soft" data-reg>Register</button>' : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="meta">No classes in your area yet.</p>'}
         <div id="at-reg"></div></section>
-      <div class="sc-two-col"><section class="panel"><h2>🚪 Absent or late on this day <span class="count">${A.length}</span></h2>
-          ${A.length ? `<div class="in-scroll"><table class="ac-table"><tbody>${A.map(a => `<tr><td><b>${SC_E(a.name)}</b></td><td>${SC_E(a.class)}</td><td><span class="sc-flag ${ST[a.status][0]}">${ST[a.status][1]}</span></td><td class="meta">${SC_E(a.note || '')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="meta">Everyone marked so far is present. 🎉</p>'}</section>
+      <div class="sc-two-col"><section class="panel"><h2>Absent or late on this day <span class="count">${A.length}</span></h2>
+          ${A.length ? `<div class="in-scroll"><table class="ac-table"><tbody>${A.map(a => `<tr><td><b>${SC_E(a.name)}</b></td><td>${SC_E(a.class)}</td><td><span class="sc-flag ${ST[a.status][0]}">${ST[a.status][1]}</span></td><td class="meta">${SC_E(a.note || '')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="meta">Everyone marked so far is present.</p>'}</section>
         <section class="panel"><h2>⚠️ Persistent absence <span class="count">${P.length}</span></h2><p class="meta">Students below 90% attendance over the last six weeks.</p>
           ${P.length ? `<div class="in-scroll"><table class="ac-table"><thead><tr><th>Student</th><th>Class</th><th>Attendance</th><th>Days absent</th></tr></thead><tbody>
-            ${P.map(p => `<tr><td><b>${SC_E(p.name)}</b></td><td>${SC_E(p.class || '')}</td><td class="sc-low">${p.pct}%</td><td>${p.absent} of ${p.days}</td></tr>`).join('')}</tbody></table></div>` : '<p class="meta">No students below 90%. 🎉</p>'}</section></div>`;
+            ${P.map(p => `<tr><td><b>${SC_E(p.name)}</b></td><td>${SC_E(p.class || '')}</td><td class="sc-low">${p.pct}%</td><td>${p.absent} of ${p.days}</td></tr>`).join('')}</tbody></table></div>` : '<p class="meta">No students below 90%.</p>'}</section></div>`;
     document.getElementById('at-day').onchange = e => { atDay = e.target.value || atDay; attendance(); };
     const rm = document.getElementById('at-remind');
-    if (rm) rm.onclick = async () => { const { data: n, error: er } = await db.rpc('remind_registers', { sid, aday: atDay }); if (er) return say(friendly(er)); say(`🔔 Reminder sent to ${n} teacher${n === 1 ? '' : 's'}.`); };
+    if (rm) rm.onclick = async () => { const { data: n, error: er } = await db.rpc('remind_registers', { sid, aday: atDay }); if (er) return say(friendly(er)); say(`Reminder sent to ${n} teacher${n === 1 ? '' : 's'}.`); };
     pane().querySelectorAll('[data-reg]').forEach(b => b.onclick = async () => {
       const tr = b.closest('[data-g]'), box = document.getElementById('at-reg');
       const { data: R, error: er } = await db.rpc('class_register_view', { gid: Number(tr.dataset.g), aday: atDay });
       if (er) return say(friendly(er));
-      box.innerHTML = `<div class="sc-drill-head"><h3>📋 ${SC_E(tr.dataset.name)} · ${SC_E(dLabel)}</h3><button type="button" class="link-btn" id="at-reg-x">✕ Close</button></div>
+      box.innerHTML = `<div class="sc-drill-head"><h3>${SC_E(tr.dataset.name)} · ${SC_E(dLabel)}</h3><button type="button" class="link-btn" id="at-reg-x">✕ Close</button></div>
         <div class="at-reg">${(R || []).map(r => { const s2 = ST[r.status] || ['none', '– Not marked']; return `<div class="at-r"><b>${SC_E(r.name)}</b><span class="sc-flag ${s2[0]}">${s2[1]}</span>${r.note ? `<small class="meta">${SC_E(r.note)}</small>` : ''}</div>`; }).join('')}</div>`;
       document.getElementById('at-reg-x').onclick = () => { box.innerHTML = ''; };
       box.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -647,13 +647,13 @@ async function startSchool() {
     const isAdmin = S.my_role === 'principal' || profile.role === 'admin';
     const staffPool2 = P.filter(p => !['student', 'parent'].includes(p.role) && p.user_id !== user.id && (isAdmin || p.role !== 'principal'));
     const admins = P.filter(p => p.role === 'principal'), staffPool = P.filter(p => !['principal', 'student', 'parent'].includes(p.role) && p.email);
-    const adminPanel = `<section class="panel sc-admins"><div class="in-head"><h2>🛡️ School admins <span class="count">${admins.length}</span></h2></div>
+    const adminPanel = `<section class="panel sc-admins"><div class="in-head"><h2>School admins <span class="count">${admins.length}</span></h2></div>
       <p class="meta">Admins have full access to everything in ${SC_E(S.name)}: settings, people, data and every report. ${isAdmin ? 'You can add as many as you need.' : 'Only an admin can add or remove admins.'}</p>
       <div class="sc-admin-list">${admins.map(a => `<div class="sc-admin" data-uid="${a.user_id}"><span class="initials">${SC_E((a.full_name || '?').split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase())}</span>
         <div><b>${SC_E(a.full_name || '')}</b>${a.user_id === user.id ? ' <small class="meta">(you)</small>' : ''}<small class="meta">${SC_E(a.title || 'Principal')} · ${SC_E(a.email || '')}</small></div>
         ${isAdmin && admins.length > 1 ? `<button type="button" class="link-btn danger" data-unadmin data-email="${SC_E(a.email || '')}">Remove admin rights</button>` : ''}</div>`).join('')}</div>
       ${isAdmin ? `<form class="sc-admin-add" id="sc-admin-add"><label>Make a staff member an admin <select name="who"><option value="">Choose a staff member…</option>${staffPool.map(p => `<option value="${SC_E(p.email)}">${SC_E(p.full_name)} · ${SC_E(scRole(p.role))}</option>`).join('')}</select></label>
-        <span class="meta">or</span><label>Email <input type="email" name="email" placeholder="name@school.ae"></label><button class="btn btn-red">🛡️ Add admin</button></form>` : ''}</section>`;
+        <span class="meta">or</span><label>Email <input type="email" name="email" placeholder="name@school.ae"></label><button class="btn btn-red">Add admin</button></form>` : ''}</section>`;
     pane().innerHTML = adminPanel + `${canManage ? `<section class="panel sc-add"><h2>➕ Add a person</h2>
         <p class="meta">Add a teacher, middle leader or other staff member. If they’re new to Think Nest, their account is created with a starting password you can print. For a whole staff list, use 📥 Import.</p>
         <form id="sc-add" class="sc-add-grid">
@@ -664,12 +664,12 @@ async function startSchool() {
           <fieldset class="sc-scope" hidden><legend>Limit to grades (optional)</legend>${grades.map(g => `<label><input type="checkbox" name="g" value="${SC_E(g)}"> ${SC_E(g)}</label>`).join('')}</fieldset>
           <fieldset class="sc-scope" hidden><legend>Limit to subjects (optional)</legend>${SC_SUBJECTS.map(g => `<label><input type="checkbox" name="s" value="${g}"> ${g}</label>`).join('')}</fieldset>
           <button class="btn btn-red">Add to school</button></form><div id="sc-add-out"></div></section>` : ''}
-      ${canManage ? `<section class="panel sc-logins"><h2>🔑 Staff logins</h2>
+      ${canManage ? `<section class="panel sc-logins"><h2>Staff logins</h2>
         <p class="meta">Choose staff, then generate starting passwords. Each person logs in with their <b>school email</b> and the starting password, and chooses their own password the first time.</p>
         ${staffPool2.length ? `<div class="sc-login-pick"><label class="remember"><input type="checkbox" id="sl-all"> <b>Select all</b></label>${staffPool2.map(p => `<label class="sc-chip"><input type="checkbox" value="${p.user_id}" data-sl><span>${SC_E(p.full_name)} · ${SC_E(scRole(p.role))}</span></label>`).join('')}</div>
-          <div class="ca-bar"><span class="meta" id="sl-n"></span><button type="button" class="btn btn-red" id="sl-go">🔑 Generate starting passwords</button></div><div id="sl-out"></div>` : '<p class="meta">Add staff first (above, or with 📥 Import).</p>'}</section>` : ''}
-      <section class="panel"><h2>👥 People in ${SC_E(S.name)}</h2>
-        ${group('🧭 Leadership team', P.filter(p => SC_LEADERS.includes(p.role) && p.role !== 'principal'))}${group('🧩 Inclusion team', P.filter(p => p.role === 'inclusion_team'))}${group('👩‍🏫 Teachers', P.filter(p => p.role === 'teacher'))}${group('🎒 Students', P.filter(p => p.role === 'student'))}
+          <div class="ca-bar"><span class="meta" id="sl-n"></span><button type="button" class="btn btn-red" id="sl-go">Generate starting passwords</button></div><div id="sl-out"></div>` : '<p class="meta">Add staff first (above, or with 📥 Import).</p>'}</section>` : ''}
+      <section class="panel"><h2>People in ${SC_E(S.name)}</h2>
+        ${group('Leadership team', P.filter(p => SC_LEADERS.includes(p.role) && p.role !== 'principal'))}${group('Inclusion team', P.filter(p => p.role === 'inclusion_team'))}${group('Teachers', P.filter(p => p.role === 'teacher'))}${group('Students', P.filter(p => p.role === 'student'))}
         ${P.length ? '' : '<p class="meta">No one yet.</p>'}</section>`;
     const f = document.getElementById('sc-add');
     if (f) {
@@ -692,10 +692,10 @@ async function startSchool() {
         await people();
         const out = document.getElementById('sc-add-out');
         if (r.status === 'created') {
-          out.innerHTML = `<div class="note sc-added">✅ <b>${SC_E(r.name)}</b> was added as ${SC_E(scRole(r.role))}, and their account was created.<br>Email: <b>${SC_E(r.email)}</b> · Starting password: <code>${SC_E(r.password)}</code>
-            <div class="ca-bar"><span class="meta">🔐 Shown only now. They’ll choose their own password the first time they log in.</span><button type="button" class="btn btn-red" id="sc-add-card">🖨️ Print login card</button></div></div>`;
+          out.innerHTML = `<div class="note sc-added"><b>${SC_E(r.name)}</b> was added as ${SC_E(scRole(r.role))}, and their account was created.<br>Email: <b>${SC_E(r.email)}</b> · Starting password: <code>${SC_E(r.password)}</code>
+            <div class="ca-bar"><span class="meta">Shown only now. They’ll choose their own password the first time they log in.</span><button type="button" class="btn btn-red" id="sc-add-card">Print login card</button></div></div>`;
           document.getElementById('sc-add-card').onclick = () => scStaffCards([r], S);
-        } else out.innerHTML = `<div class="note sc-added">✅ <b>${SC_E(r.name || row.name)}</b> already had a Think Nest account, and is now in ${SC_E(S.name)} as ${SC_E(scRole(r.role))}. They log in with their usual password. (To give them a new one, use 🔑 Staff logins.)</div>`;
+        } else out.innerHTML = `<div class="note sc-added"><b>${SC_E(r.name || row.name)}</b> already had a Think Nest account, and is now in ${SC_E(S.name)} as ${SC_E(scRole(r.role))}. They log in with their usual password. (To give them a new one, use 🔑 Staff logins.)</div>`;
         out.scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
     }
@@ -709,13 +709,13 @@ async function startSchool() {
         if (!confirm(`Give ${ids.length} ${ids.length === 1 ? 'person' : 'people'} a new starting password? Their current password will stop working, and they’ll choose their own the next time they log in.`)) return;
         slGo.disabled = true; slGo.textContent = 'Generating…';
         const { data, error: er } = await db.functions.invoke(CA_FN_SCHOOL, { body: { action: 'staff_passwords', school_id: sid, user_ids: ids } });
-        slGo.disabled = false; slGo.textContent = '🔑 Generate starting passwords';
+        slGo.disabled = false; slGo.textContent = 'Generate starting passwords';
         let msg = er && er.message; if (er) { try { const j = await er.context.json(); msg = j.error || msg; } catch (_) {} return say(msg); }
         if (data && data.error) return say(data.error);
         const R = (data.results || []), ok = R.filter(r => r.password);
-        document.getElementById('sl-out').innerHTML = `<p class="note">🔐 <b>Passwords are shown only now.</b> Print the login cards or download the list before leaving this page.</p>
+        document.getElementById('sl-out').innerHTML = `<p class="note"><b>Passwords are shown only now.</b> Print the login cards or download the list before leaving this page.</p>
           <div class="in-scroll"><table class="ac-table"><thead><tr><th>Name</th><th>Email</th><th>Starting password</th></tr></thead><tbody>${R.map(r => `<tr><td>${SC_E(r.name)}</td><td>${SC_E(r.email || '')}</td><td>${r.password ? `<code>${SC_E(r.password)}</code>` : `<span class="sc-low">${SC_E(r.error || '')}</span>`}</td></tr>`).join('')}</tbody></table></div>
-          <div class="ca-bar"><button type="button" class="btn btn-red" id="sl-print">🖨️ Print login cards</button><button type="button" class="btn btn-white outline" id="sl-csv">⬇ Download CSV</button></div>`;
+          <div class="ca-bar"><button type="button" class="btn btn-red" id="sl-print">Print login cards</button><button type="button" class="btn btn-white outline" id="sl-csv">Download CSV</button></div>`;
         document.getElementById('sl-print').onclick = () => scStaffCards(ok, S);
         document.getElementById('sl-csv').onclick = () => { const t = [['Name', 'Email', 'Starting password', 'Log in at']].concat(ok.map(r => [r.name, r.email, r.password, 'thinknestonline.com → Log in → Schools'])).map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
           const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + t], { type: 'text/csv' })); a.download = 'staff-logins.csv'; document.body.appendChild(a); a.click(); a.remove(); };
@@ -727,7 +727,7 @@ async function startSchool() {
       if (!email) return say('Choose a staff member, or enter their email.');
       if (!confirm(`Give ${af.who.value ? af.who.options[af.who.selectedIndex].text.split(' · ')[0] : email} full admin access to ${S.name}?`)) return;
       const { data: nm, error: er } = await db.rpc('school_add_member', { sid, member_email: email, mrole: 'principal', mtitle: 'School admin', grades: [], subjects: [] });
-      if (er) return say(friendly(er)); say(`🛡️ ${nm} is now a school admin.`); people();
+      if (er) return say(friendly(er)); say(`${nm} is now a school admin.`); people();
     };
     pane().querySelectorAll('[data-unadmin]').forEach(b => b.onclick = async () => {
       const row = b.closest('[data-uid]'), name = row.querySelector('b').textContent;
@@ -750,24 +750,24 @@ async function startSchool() {
       <h2>⚙️ School settings</h2>${ro ? '<p class="note">Only the principal, vice or assistant principal, or admin staff can change these.</p>' : ''}
       <div class="sc-two"><label>School name <input type="text" name="name" maxlength="120" value="${SC_E(S.name)}" required ${ro ? 'disabled' : ''}></label>
         <label>Short name (optional) <input type="text" name="short_name" maxlength="30" value="${SC_E(S.short_name || '')}" placeholder="e.g. AA" ${ro ? 'disabled' : ''}></label></div>
-      <h3 class="sc-h3">🎨 Logo and colours</h3>
+      <h3 class="sc-h3">Logo and colours</h3>
       <div class="sc-brand">
         <div class="sc-logo big" id="sc-logo-prev">${S.logo_url ? `<img src="${SC_E(S.logo_url)}" alt="">` : '<span>Logo</span>'}</div>
-        <div class="sc-brand-in">${ro ? '' : `<label class="pill pill-soft sc-up">📤 Upload logo (PNG or JPG, up to 2 MB)<input type="file" id="sc-logo" accept="image/png,image/jpeg,image/webp" hidden></label>`}
+        <div class="sc-brand-in">${ro ? '' : `<label class="pill pill-soft sc-up">Upload logo (PNG or JPG, up to 2 MB)<input type="file" id="sc-logo" accept="image/png,image/jpeg,image/webp" hidden></label>`}
           <div class="sc-colors"><label>Main colour <input type="color" name="color_primary" value="${SC_E(S.color_primary)}" ${ro ? 'disabled' : ''}></label>
             <label>Accent colour <input type="color" name="color_accent" value="${SC_E(S.color_accent)}" ${ro ? 'disabled' : ''}></label></div>
           <p class="meta">Your logo and colours appear on your school pages, report cards and certificates.</p></div></div>
-      <h3 class="sc-h3">📅 Academic year</h3>
+      <h3 class="sc-h3">Academic year</h3>
       <div class="sc-two"><label>Academic year <input type="text" name="academic_year" maxlength="20" value="${SC_E(S.academic_year)}" ${ro ? 'disabled' : ''}></label>
         <label>Terms (separate with commas) <input type="text" name="terms" maxlength="200" value="${SC_E((S.terms || []).join(', '))}" ${ro ? 'disabled' : ''}></label></div>
-      <h3 class="sc-h3">🎓 Grades your school teaches</h3>
+      <h3 class="sc-h3">Grades your school teaches</h3>
       <div class="sc-grades">${SC_ALL_GRADES.map(g => `<label class="sc-chip"><input type="checkbox" name="grade" value="${g}" ${(S.grades || []).includes(g) ? 'checked' : ''} ${ro ? 'disabled' : ''}><span>${g}</span></label>`).join('')}</div>
-      <h3 class="sc-h3" id="sc-curmap">📚 Curriculum for each subject</h3>
+      <h3 class="sc-h3" id="sc-curmap">Curriculum for each subject</h3>
       <p class="meta">Choose the curriculum your school follows for each subject. The coverage map uses its learning objectives.</p>
       <div class="sc-curmap" id="sc-curmap-rows"><p class="meta">Loading…</p></div>
       ${ro ? '' : '<div class="sc-curmap-add"><input type="text" id="sc-cm-new" maxlength="40" placeholder="Add a subject, e.g. Arabic"><button type="button" class="pill pill-soft" id="sc-cm-add">+ Add subject</button></div>'}
       <label class="sc-sections">Sections (separate with commas) <input type="text" name="sections" maxlength="200" value="${SC_E((S.sections || []).join(', '))}" placeholder="e.g. A, B, C" ${ro ? 'disabled' : ''}></label>
-      ${ro ? '' : '<button class="btn btn-red">💾 Save settings</button>'}</form>`;
+      ${ro ? '' : '<button class="btn btn-red">Save settings</button>'}</form>`;
     const f = document.getElementById('sc-set');
     let logoUrl = S.logo_url, curMap = null;
     const CUR_OPTS = [['british', 'British'], ['american', 'American'], ['ib', 'IB'], ['moe', 'UAE MOE'], ['none', 'Not tracked']];
@@ -800,7 +800,7 @@ async function startSchool() {
       if (!row.grades.length) return say('Please choose at least one grade.');
       const { error: er } = await db.from('schools').update(row).eq('id', sid);
       if (er) return say(friendly(er));
-      Object.assign(S, row); paint(); hero(); say('✅ School settings saved.');
+      Object.assign(S, row); paint(); hero(); say('School settings saved.');
     };
   }
 
@@ -812,15 +812,15 @@ async function startSchool() {
     pane().innerHTML = `<section class="sc-imp-cards">
         <article class="panel sc-imp"><span class="sc-imp-ic">👩‍🏫</span><h2>Import staff</h2>
           <p class="meta">Columns: <b>Full name, Email, Role, Job title, Grades, Subjects</b>. Each person logs in with their email.</p>
-          <div class="sc-imp-btns"><button type="button" class="pill pill-soft" data-tpl="staff">⬇ Template</button>
-            <label class="btn btn-red sc-imp-up">📤 Choose file<input type="file" data-kind="staff" accept=".xlsx,.xls,.csv,.txt" hidden></label></div></article>
+          <div class="sc-imp-btns"><button type="button" class="pill pill-soft" data-tpl="staff">Template</button>
+            <label class="btn btn-red sc-imp-up">Choose file<input type="file" data-kind="staff" accept=".xlsx,.xls,.csv,.txt" hidden></label></div></article>
         <article class="panel sc-imp"><span class="sc-imp-ic">🎒</span><h2>Import students and parents</h2>
           <p class="meta">Columns: <b>Full name, Grade, Section, Parent name, Parent email</b>.</p>
           <fieldset class="sc-into"><legend>Classes</legend>
             <label><input type="radio" name="sc-into" value="1" ${scInto ? 'checked' : ''}> 🏫 Put students into classes by grade and section</label>
             <label><input type="radio" name="sc-into" value="0" ${scInto ? '' : 'checked'}> 📋 School list only: teachers create classes and choose their students</label></fieldset>
-          <div class="sc-imp-btns"><button type="button" class="pill pill-soft" data-tpl="students">⬇ Template</button>
-            <label class="btn btn-red sc-imp-up">📤 Choose file<input type="file" data-kind="students" accept=".xlsx,.xls,.csv,.txt" hidden></label></div></article>
+          <div class="sc-imp-btns"><button type="button" class="pill pill-soft" data-tpl="students">Template</button>
+            <label class="btn btn-red sc-imp-up">Choose file<input type="file" data-kind="students" accept=".xlsx,.xls,.csv,.txt" hidden></label></div></article>
       </section>
       <section id="sc-imp-out"></section>`;
     pane().querySelectorAll('input[name="sc-into"]').forEach(r => r.onchange = () => { scInto = r.value === '1'; });
@@ -840,24 +840,24 @@ async function startSchool() {
     const ok = v.filter(r => !r.problems.length), bad = v.filter(r => r.problems.length);
     const classes = kind === 'students' ? [...new Set(ok.map(r => r.grade + (r.section ? ' ' + r.section : '')))] : [];
     const parents = kind === 'students' ? [...new Set(ok.filter(r => r.parent_email).map(r => r.parent_email))] : [];
-    out.innerHTML = `<section class="panel sc-prev"><h2>👀 Check before importing</h2>
+    out.innerHTML = `<section class="panel sc-prev"><h2>Check before importing</h2>
       <p class="meta">File: <b>${SC_E(fname)}</b>${names.length > 1 ? ` · Sheet <select id="sc-sheet">${names.map(n => `<option ${n === best ? 'selected' : ''}>${SC_E(n)}</option>`).join('')}</select>` : ''}</p>
       <div class="sc-prev-sum">
-        <span class="good">✅ ${ok.length} ${kind === 'staff' ? 'staff' : 'student' + (ok.length === 1 ? '' : 's')} ready</span>
-        ${kind === 'students' ? (scInto ? `<span>🏫 ${classes.length} class${classes.length === 1 ? '' : 'es'}: ${SC_E(classes.join(', ') || '–')}</span>` : '<span>📋 School list only (no classes)</span>') + `<span>👪 ${parents.length} parent${parents.length === 1 ? '' : 's'}</span>` : ''}
+        <span class="good">${ok.length} ${kind === 'staff' ? 'staff' : 'student' + (ok.length === 1 ? '' : 's')} ready</span>
+        ${kind === 'students' ? (scInto ? `<span>${classes.length} class${classes.length === 1 ? '' : 'es'}: ${SC_E(classes.join(', ') || '–')}</span>` : '<span>School list only (no classes)</span>') + `<span>${parents.length} parent${parents.length === 1 ? '' : 's'}</span>` : ''}
         ${bad.length ? `<span class="bad">⚠️ ${bad.length} row${bad.length === 1 ? '' : 's'} with problems (they will be skipped)</span>` : ''}</div>
       ${bad.length ? `<div class="in-scroll"><table class="ac-table sc-bad"><thead><tr><th>Row</th><th>Name</th><th>Problem</th></tr></thead><tbody>${bad.map(r => `<tr><td>${r.row}</td><td>${SC_E(r.name || '–')}</td><td>${SC_E(r.problems.join('; '))}</td></tr>`).join('')}</tbody></table></div>` : ''}
       <details class="sc-ok-list"><summary>See the ${ok.length} row${ok.length === 1 ? '' : 's'} that will be imported</summary><div class="in-scroll"><table class="ac-table"><tbody>
         ${ok.map(r => kind === 'staff' ? `<tr><td>${SC_E(r.name)}</td><td>${SC_E(r.email)}</td><td>${SC_E(scRole(r.role))}</td><td class="meta">${SC_E([r.title].concat(r.grades, r.subjects).filter(Boolean).join(' · '))}</td></tr>`
           : `<tr><td>${SC_E(r.name)}</td><td>${SC_E(r.grade + (r.section ? ' ' + r.section : ''))}</td><td class="meta">${SC_E(r.parent_name ? r.parent_name + ' · ' + r.parent_email : '')}</td></tr>`).join('')}</tbody></table></div></details>
       <div class="ca-bar"><span class="meta">${kind === 'staff' ? 'New staff get a welcome email and choose their own password with “Forgot password?”.' : 'Students get usernames and passwords for their login cards. New parents get a welcome email.'}</span>
-        <button type="button" class="btn btn-red" id="sc-go" ${ok.length ? '' : 'disabled'}>✅ Confirm and import ${ok.length}</button></div></section>`;
+        <button type="button" class="btn btn-red" id="sc-go" ${ok.length ? '' : 'disabled'}>Confirm and import ${ok.length}</button></div></section>`;
     const sh = document.getElementById('sc-sheet'); if (sh) sh.onchange = () => scPreview(out, kind, sheets, fname, sh.value);
     document.getElementById('sc-go').onclick = () => scRun(out, kind, ok);
   }
   async function scRun(out, kind, rows) {
     if (!confirm(`Import ${rows.length} ${kind === 'staff' ? 'staff' : 'students'} into ${S.name}? This creates accounts${kind === 'students' ? ', classes and parent links' : ''}.`)) return;
-    out.innerHTML = `<section class="panel sc-run"><h2>⏳ Importing…</h2><div class="sc-bar"><i id="sc-bar" style="width:0%"></i></div><p class="meta" id="sc-bar-t">Starting…</p>
+    out.innerHTML = `<section class="panel sc-run"><h2>Importing…</h2><div class="sc-bar"><i id="sc-bar" style="width:0%"></i></div><p class="meta" id="sc-bar-t">Starting…</p>
       <p class="note">Please keep this page open until it finishes.</p></section>`;
     const size = kind === 'staff' ? 8 : 6, all = [];
     for (let i = 0; i < rows.length; i += size) {
@@ -880,13 +880,13 @@ async function startSchool() {
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + t], { type: 'text/csv' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
     const parents = kind === 'students' ? ok.filter(r => r.parent && !r.parent.error) : [];
     const newParents = [...new Map(parents.filter(r => r.parent.status === 'created').map(r => [r.parent.email, r.parent])).values()];
-    out.innerHTML = `<section class="panel sc-done"><h2>🎉 Import finished</h2>
-      <div class="sc-prev-sum"><span class="good">✅ ${ok.length} imported</span>${kind === 'staff' ? `<span>🆕 ${ok.filter(r => r.status === 'created').length} new accounts</span><span>➕ ${ok.filter(r => r.status === 'added').length} existing accounts added</span>`
-        : `<span>👪 ${newParents.length} new parent accounts</span>`}${bad.length ? `<span class="bad">⚠️ ${bad.length} not imported</span>` : ''}</div>
-      <p class="note">🔐 <b>Passwords are shown only now.</b> Download the lists before leaving this page, and keep them safe.</p>
-      <div class="ca-bar">${kind === 'staff' ? '<button type="button" class="btn btn-red" data-dl="staff">⬇ Staff logins (CSV)</button>'
-        : '<button type="button" class="btn btn-red" data-dl="cards">🖨️ Student login cards</button><button type="button" class="btn btn-white outline" data-dl="students">⬇ Student logins (CSV)</button>' + (newParents.length ? '<button type="button" class="btn btn-white outline" data-dl="parents">⬇ Parent logins (CSV)</button>' : '')}
-        <button type="button" class="link-btn" data-dl="again">📥 Import another file</button></div>
+    out.innerHTML = `<section class="panel sc-done"><h2>Import finished</h2>
+      <div class="sc-prev-sum"><span class="good">${ok.length} imported</span>${kind === 'staff' ? `<span>🆕 ${ok.filter(r => r.status === 'created').length} new accounts</span><span>➕ ${ok.filter(r => r.status === 'added').length} existing accounts added</span>`
+        : `<span>${newParents.length} new parent accounts</span>`}${bad.length ? `<span class="bad">⚠️ ${bad.length} not imported</span>` : ''}</div>
+      <p class="note"><b>Passwords are shown only now.</b> Download the lists before leaving this page, and keep them safe.</p>
+      <div class="ca-bar">${kind === 'staff' ? '<button type="button" class="btn btn-red" data-dl="staff">Staff logins (CSV)</button>'
+        : '<button type="button" class="btn btn-red" data-dl="cards">Student login cards</button><button type="button" class="btn btn-white outline" data-dl="students">Student logins (CSV)</button>' + (newParents.length ? '<button type="button" class="btn btn-white outline" data-dl="parents">Parent logins (CSV)</button>' : '')}
+        <button type="button" class="link-btn" data-dl="again">Import another file</button></div>
       ${bad.length ? `<div class="in-scroll"><table class="ac-table sc-bad"><thead><tr><th>Row</th><th>Name</th><th>Why it wasn’t imported</th></tr></thead><tbody>${bad.map(r => `<tr><td>${r.row || ''}</td><td>${SC_E(r.name || '')}</td><td>${SC_E(r.error)}</td></tr>`).join('')}</tbody></table></div>` : ''}</section>`;
     out.querySelector('.ca-bar').onclick = e => {
       const b = e.target.closest('[data-dl]'); if (!b) return;
@@ -1016,8 +1016,8 @@ async function adminSchools() {
         <span class="meta">Leader: <b>${SC_E(r.leader_name || '')}</b>${r.job_title ? ' (' + SC_E(r.job_title) + ')' : ''} · ${SC_E(r.email || '')}${r.phone ? ' · ' + SC_E(r.phone) : ''}</span>
         ${r.website ? `<span class="meta">${SC_E(r.website)}</span>` : ''}</div>
       <div class="person-acts"><button class="btn btn-red" data-ok="1">Approve school</button><button class="pill pill-soft" data-ok="0">Decline</button></div></article>`).join('')
-    : '<p class="empty">No school registrations waiting. 🎉</p>')
-    + ((schools || []).length ? `<h3 class="sc-h3">🏫 Schools on Think Nest <span class="count">${schools.length}</span></h3><div class="in-scroll"><table class="ac-table"><thead><tr><th>School</th><th>Principal</th><th>Staff</th><th>Students</th><th>Classes</th></tr></thead><tbody>
+    : '<p class="empty">No school registrations waiting.</p>')
+    + ((schools || []).length ? `<h3 class="sc-h3">Schools on Think Nest <span class="count">${schools.length}</span></h3><div class="in-scroll"><table class="ac-table"><thead><tr><th>School</th><th>Principal</th><th>Staff</th><th>Students</th><th>Classes</th></tr></thead><tbody>
         ${schools.map(s => `<tr><td><b>${SC_E(s.name)}</b></td><td>${SC_E(s.principal || '–')}</td><td>${s.staff}</td><td>${s.students}</td><td>${s.classes}</td></tr>`).join('')}</tbody></table></div>` : '');
   box.onclick = async e => {
     const b = e.target.closest('[data-ok]'); if (!b) return;
@@ -1025,6 +1025,6 @@ async function adminSchools() {
     if (!confirm(ok ? 'Approve this school? Its leader becomes the principal and can start setting it up.' : 'Decline this school registration?')) return;
     const { error: er } = await db.rpc('decide_school_request', { rid: Number(card.dataset.sr), ok });
     if (er) return say(friendly(er));
-    say(ok ? '🏫 School approved. The principal has been told.' : 'Registration declined.'); adminSchools();
+    say(ok ? 'School approved. The principal has been told.' : 'Registration declined.'); adminSchools();
   };
 }

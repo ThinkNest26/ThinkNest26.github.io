@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="style.css?v=182">
   <link rel="stylesheet" href="app.css?v=172">
   <link rel="stylesheet" href="rtl.css?v=171">
-  <script src="i18n.js?v=204"></script>
+  <script src="i18n.js?v=205"></script>
 </head>
 <body class="app loading">
   <aside class="side" id="side">
@@ -51,7 +51,7 @@
     <main class="dash">
       <h1 class="title">Account settings</h1>
       <p class="hint">Manage your teaching profile, 1:1 sessions, verification and password.</p>
-      <nav class="set-jump" aria-label="Jump to"><a href="teacher-me.html">‹ Me</a><a href="#tprofile-form">👤 Profile</a><a href="#mentor-form">🙋 1:1 sessions</a><a href="#verify-box">✅ Verification</a><a href="#email-pref">✉️ Emails</a><a href="#mfa-box">🔐 Two-step log-in</a><a href="#pw-form">🔑 Password</a></nav>
+      <nav class="set-jump" aria-label="Jump to"><a href="teacher-me.html">‹ Me</a><a href="#tprofile-form">Profile</a><a href="#mentor-form">1:1 sessions</a><a href="#verify-box">Verification</a><a href="#email-pref">Emails</a><a href="#mfa-box">Two-step log-in</a><a href="#pw-form">Password</a></nav>
       <style>.set-jump{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;margin-bottom:8px;background:var(--bg,#FAF8FD)}.set-jump a{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #E3DAF3;text-decoration:none;color:inherit;font-weight:600;font-size:.92rem}.set-jump a:hover{border-color:#C9BDE0}#tprofile-form,#mentor-form,#verify-box,#email-pref,#mfa-box,#pw-form{scroll-margin-top:70px}</style>
       <section class="panel auth-form wide dual-role" id="dual-role"></section>
       <section class="panel auth-form wide dual-role" id="email-pref"></section>
@@ -66,7 +66,7 @@
           <label>Bio <textarea name="bio" rows="4" placeholder="Write about yourself"></textarea></label>
           <div class="tp-photo" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><img id="tp-photo-prev" alt="Your profile picture" style="width:84px;height:84px;border-radius:50%;object-fit:cover;background:#eef0fa" hidden><span id="tp-photo-none" class="initials big" style="width:84px;height:84px">?</span>
             <div><b>Profile picture (needed to create courses)</b><p class="meta" style="margin:2px 0 6px">A clear, friendly photo of you. Parents and students see it on your profile, your courses and the Mentors page.</p>
-            <label class="pill pill-soft" style="cursor:pointer;display:inline-block">📤 Upload a photo<input type="file" id="tp-photo" accept="image/png,image/jpeg,image/webp" hidden></label> <span class="meta" id="tp-photo-msg"></span></div></div>
+            <label class="pill pill-soft" style="cursor:pointer;display:inline-block">Upload a photo<input type="file" id="tp-photo" accept="image/png,image/jpeg,image/webp" hidden></label> <span class="meta" id="tp-photo-msg"></span></div></div>
           <input type="hidden" name="photo_url">
           <label>Introduction video (needed to create courses) <input type="url" name="intro_video_url" placeholder="YouTube, Vimeo or Google Drive link"></label>
           <p class="meta">A short video (1–2 minutes) where you introduce yourself to parents and students. It shows on your teacher profile and on every course you teach. Tip: on YouTube choose <b>Unlisted</b>.</p>
@@ -78,23 +78,23 @@
           <label>What you can help with <input type="text" name="subject" placeholder="For example, Maths and Science"></label>
           <label>Short description <textarea name="bio" rows="3" placeholder="One or two sentences students will see"></textarea></label>
           <label>Meeting link (Google Meet or Zoom) <input type="url" name="meeting_link" placeholder="https://meet.google.com/..."></label>
-          <div class="note"><b>🛡️ Mentor safeguarding agreement</b><br>Sessions are with children, so for every session I will: use only this meeting link (never a private one), keep the camera on in a suitable, quiet place, welcome a parent to join, end the session if anything worrying happens and report it to Think Nest, and never contact a student outside Think Nest or ask for personal details or photos.</div>
+          <div class="note"><b>Mentor safeguarding agreement</b><br>Sessions are with children, so for every session I will: use only this meeting link (never a private one), keep the camera on in a suitable, quiet place, welcome a parent to join, end the session if anything worrying happens and report it to Think Nest, and never contact a student outside Think Nest or ask for personal details or photos.</div>
           <label class="remember agree-box"><input type="checkbox" name="agree"> <span>I agree to the mentor safeguarding agreement.</span></label>
           <button class="btn btn-red auth-btn">Save mentor settings</button>
         </form>
         <section class="panel auth-form wide" id="verify-box">
-          <h2>✅ Get verified</h2>
+          <h2>Get verified</h2>
           <p class="meta">Parents trust verified teachers. Upload these privately: only the Think Nest team can see them. Once checked, a ✅ Verified teacher badge shows on your profile and courses.</p>
           <div id="vdocs"></div>
           <label>Photo ID (passport or Emirates ID) <input type="file" data-vdoc="id" accept="image/*,.pdf"></label>
           <label>Teaching qualification <input type="file" data-vdoc="qualification" accept="image/*,.pdf"></label>
           <label>Police or good conduct certificate <input type="file" data-vdoc="conduct" accept="image/*,.pdf"></label>
-          <div class="note"><b>🛡️ Think Nest safeguarding code</b><br>I put children’s safety first. I keep all contact with students inside Think Nest, in group spaces or shared session threads that parents can see. I never ask students for personal details, photos or private meetings. I report any concern about a child’s safety to Think Nest straight away.</div>
+          <div class="note"><b>Think Nest safeguarding code</b><br>I put children’s safety first. I keep all contact with students inside Think Nest, in group spaces or shared session threads that parents can see. I never ask students for personal details, photos or private meetings. I report any concern about a child’s safety to Think Nest straight away.</div>
           <label class="remember agree-box"><input type="checkbox" id="sg-code"> <span>I agree to the Think Nest safeguarding code.</span></label>
           <button type="button" class="btn btn-red auth-btn" id="vsave">Save</button>
         </section>
         <section class="panel auth-form wide" id="mfa-box">
-          <h2>🔐 Two-step log-in</h2>
+          <h2>Two-step log-in</h2>
           <p class="meta">Protect your account: after your password, you also type a 6-digit code from an app on your phone (Google Authenticator, Microsoft Authenticator or Authy).</p>
           <div id="mfa-body"><p class="empty">Loading…</p></div>
         </section>
@@ -128,10 +128,10 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="supabase-config.js?v=172"></script>
   <script src="app.js?v=190"></script>
-  <script src="nav.js?v=202"></script>
+  <script src="nav.js?v=203"></script>
   <script src="notify.js?v=172" defer></script>
-  <script src="teacher.js?v=204"></script>
-  <script src="roles.js?v=171"></script>
+  <script src="teacher.js?v=205"></script>
+  <script src="roles.js?v=172"></script>
   <script>startTeacherSettings(); dualRolePanel('teacher');</script>
   <script src="emailpref.js?v=171"></script>
   <script src="characters.js?v=178"></script>

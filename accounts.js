@@ -20,8 +20,8 @@ async function startStudentAccounts() {
     (window.TN_SCHOOL ? db.from('study_groups').select('id, name').eq('owner_id', user.id).eq('kind', 'class').eq('school_id', window.TN_SCHOOL.id) : db.from('study_groups').select('id, name').eq('owner_id', user.id).eq('kind', 'class')).order('name')
   ]);
   $('ac-where').innerHTML = `<option value="">Choose a class or course…</option>
-    ${(classes || []).length ? `<optgroup label="My classes">${classes.map(c => `<option value="g${c.id}">🏫 ${acEsc(c.name)}</option>`).join('')}</optgroup>` : ''}
-    ${(courses || []).length ? `<optgroup label="My courses">${courses.map(c => `<option value="c${c.id}">📘 ${acEsc(c.title)}</option>`).join('')}</optgroup>` : ''}`;
+    ${(classes || []).length ? `<optgroup label="My classes">${classes.map(c => `<option value="g${c.id}">${acEsc(c.name)}</option>`).join('')}</optgroup>` : ''}
+    ${(courses || []).length ? `<optgroup label="My courses">${courses.map(c => `<option value="c${c.id}">${acEsc(c.title)}</option>`).join('')}</optgroup>` : ''}`;
   const q = new URLSearchParams(location.search); if (q.get('class')) $('ac-where').value = 'g' + q.get('class');
   const count = () => { const n = acNamesFromText($('ac-names').value).length; $('ac-count').textContent = n ? `${n} student${n === 1 ? '' : 's'}` : ''; };
   $('ac-names').addEventListener('input', count);
@@ -44,14 +44,14 @@ async function startStudentAccounts() {
       showResults(res.results || [], $('ac-where').options[$('ac-where').selectedIndex].text.replace(/^\S+\s/, ''));
       $('ac-names').value = ''; count(); loadMine();
     } catch (err) { say(err.message || 'Something went wrong. Please try again.'); }
-    b.disabled = false; b.textContent = '✨ Generate accounts';
+    b.disabled = false; b.textContent = 'Generate accounts';
   });
 
   function showResults(list, place) {
     const ok = list.filter(r => r.username), bad = list.filter(r => !r.username);
     $('ac-results').hidden = false;
-    $('ac-results').innerHTML = `<div class="ac-res-head"><div><h2>✅ ${ok.length} account${ok.length === 1 ? '' : 's'} ready</h2><p class="meta">For ${acEsc(place)}. <b>Passwords are shown only now</b>: print the cards or download the list before leaving this page.</p></div>
-        <div class="ac-res-btns"><button type="button" class="btn btn-red" id="ac-print">🖨️ Print login cards</button><button type="button" class="btn btn-white outline" id="ac-csv">⬇ Download CSV</button></div></div>
+    $('ac-results').innerHTML = `<div class="ac-res-head"><div><h2>${ok.length} account${ok.length === 1 ? '' : 's'} ready</h2><p class="meta">For ${acEsc(place)}. <b>Passwords are shown only now</b>: print the cards or download the list before leaving this page.</p></div>
+        <div class="ac-res-btns"><button type="button" class="btn btn-red" id="ac-print">Print login cards</button><button type="button" class="btn btn-white outline" id="ac-csv">Download CSV</button></div></div>
       ${bad.length ? `<p class="note">⚠️ ${bad.length} couldn’t be created: ${bad.map(r => acEsc(r.name) + ' (' + acEsc(r.error) + ')').join(', ')}</p>` : ''}
       <div class="in-scroll"><table class="ac-table"><thead><tr><th>Student</th><th>Username</th><th>Password</th></tr></thead>
       <tbody>${ok.map(r => `<tr><td>${acEsc(r.name)}</td><td><code>${acEsc(r.username)}</code></td><td><code>${acEsc(r.password)}</code></td></tr>`).join('')}</tbody></table></div>`;
@@ -70,9 +70,9 @@ async function startStudentAccounts() {
       .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px} .top b{color:#3E4B94;font-size:15px} .top span{font-size:11px;color:#6E7485}
       .name{font-size:18px;font-weight:bold;margin:2px 0 10px} .row{display:flex;justify-content:space-between;background:#F5F6FB;border-radius:8px;padding:7px 10px;margin:5px 0;font-size:14px}
       .row code{font-size:16px;font-weight:bold;letter-spacing:.5px} .site{font-size:12px;color:#6E7485;margin-top:8px} @media print{body{margin:6mm}}</style></head><body>
-      <div class="grid">${list.map(r => `<div class="card"><div class="top"><b>🪺 Think Nest</b><span>${acEsc(place)}</span></div><div class="name">${acEsc(r.name)}</div>
+      <div class="grid">${list.map(r => `<div class="card"><div class="top"><b>Think Nest</b><span>${acEsc(place)}</span></div><div class="name">${acEsc(r.name)}</div>
         <div class="row">Username <code>${acEsc(r.username)}</code></div><div class="row">Password <code>${acEsc(r.password)}</code></div>
-        <div class="site">Log in at <b>thinknestonline.com</b> → Log in → Student. Keep your password secret! 🤫</div></div>`).join('')}</div>
+        <div class="site">Log in at <b>thinknestonline.com</b> → Log in → Student. Keep your password secret!</div></div>`).join('')}</div>
       <script>setTimeout(function(){window.print()},400)<\/script></body></html>`);
     w.document.close();
   }
@@ -83,7 +83,7 @@ async function startStudentAccounts() {
     if (!(data || []).length) { box.innerHTML = '<p class="empty">Students you create will appear here.</p>'; return; }
     box.innerHTML = `<div class="in-scroll"><table class="ac-table"><thead><tr><th>Student</th><th>Username</th><th>Grade</th><th></th></tr></thead><tbody>
       ${data.map(s => `<tr data-sid="${s.id}"><td>${acEsc(s.full_name)}</td><td><code>${acEsc(s.username)}</code></td><td>${acEsc(s.grade || '–')}</td>
-        <td><button type="button" class="pill pill-soft" data-reset>🔄 New password</button><span class="ac-newpw"></span></td></tr>`).join('')}</tbody></table></div>`;
+        <td><button type="button" class="pill pill-soft" data-reset>New password</button><span class="ac-newpw"></span></td></tr>`).join('')}</tbody></table></div>`;
   }
   $('ac-mine').addEventListener('click', async e => {
     const b = e.target.closest('[data-reset]'); if (!b) return;

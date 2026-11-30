@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="style.css?v=182">
   <link rel="stylesheet" href="app.css?v=172">
   <link rel="stylesheet" href="rtl.css?v=171">
-  <script src="i18n.js?v=204"></script>
+  <script src="i18n.js?v=205"></script>
 </head>
 <body class="auth">
   <header class="app-top">
@@ -55,7 +55,7 @@
       const { data: rq } = await db.from('school_requests').select('school_name').eq('user_id', session.user.id).limit(1);
       const sn = rq && rq[0] ? rq[0].school_name : 'your school';
       box.innerHTML = `<div class="pend-ic">🏫</div><h1>Thanks${first ? ', ' + esc(first) : ''}!</h1><p class="auth-sub"><b>${esc(sn)}</b> is registered and waiting for approval by the Think Nest team. This usually takes less than one working day, and we’ll email you as soon as it’s ready.</p>
-         <ul class="pend-steps"><li>✅ School registered</li><li>⏳ Checked by the Think Nest team</li><li>🎉 Set up your school</li></ul>
+         <ul class="pend-steps"><li>School registered</li><li>Checked by the Think Nest team</li><li>Set up your school</li></ul>
          <button type="button" class="btn btn-red auth-btn" id="again">Check again</button><button type="button" class="link-btn" id="out">Log out</button>`;
       document.getElementById('again').onclick = () => location.reload();
       document.getElementById('out').onclick = async () => { await db.auth.signOut(); location.href = 'index.html'; };
@@ -64,7 +64,7 @@
     box.innerHTML = p && p.account_status === 'declined'
       ? `<div class="pend-ic">🙏</div><h1>Sorry${first ? ', ' + esc(first) : ''}</h1><p class="auth-sub">Your account wasn’t approved this time. If you think this is a mistake, please contact us and we’ll be happy to help.</p><a class="btn btn-red auth-btn" href="contact.html">Contact us</a><button type="button" class="link-btn" id="out">Log out</button>`
       : `<div class="pend-ic">⏳</div><h1>Thanks${first ? ', ' + esc(first) : ''}!</h1><p class="auth-sub">Your account is waiting for approval by the Think Nest team. This usually takes less than one working day. You’ll be able to use Think Nest as soon as it’s approved.</p>
-         <ul class="pend-steps"><li>✅ Account created</li><li>⏳ Checked by the Think Nest team</li><li>🎉 Start learning!</li></ul>
+         <ul class="pend-steps"><li>Account created</li><li>Checked by the Think Nest team</li><li>Start learning!</li></ul>
          <button type="button" class="btn btn-red auth-btn" id="again">Check again</button><button type="button" class="link-btn" id="out">Log out</button>`;
     const again = document.getElementById('again'); if (again) again.onclick = () => location.reload();
     document.getElementById('out').onclick = async () => { await db.auth.signOut(); location.href = 'index.html'; };

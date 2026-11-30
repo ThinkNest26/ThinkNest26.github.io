@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="style.css?v=182">
   <link rel="stylesheet" href="app.css?v=172">
   <link rel="stylesheet" href="rtl.css?v=171">
-  <script src="i18n.js?v=204"></script>
+  <script src="i18n.js?v=205"></script>
 </head>
 <body class="app loading">
   <aside class="side" id="side">
@@ -49,15 +49,15 @@
     </header>
 
     <main class="dash accounts">
-      <div class="page-head"><h1 class="title">👥 Student accounts</h1></div>
+      <div class="page-head"><h1 class="title">Student accounts</h1></div>
       <p class="hint">Create log ins for a whole class in one go. Each student gets a username and an easy password, and is added to your class straight away.</p>
       <section class="panel ac-form">
         <label class="ac-step"><span>1</span> Which class or course? <select id="ac-where"><option>Loading…</option></select></label>
         <div class="ac-step"><span>2</span> Student names <small class="meta">One name per line, or upload a list (CSV or text file; from Excel use File → Save As → CSV)</small></div>
         <textarea id="ac-names" rows="8" placeholder="Zahra Nabil&#10;Omar Ali&#10;Lina Saad"></textarea>
-        <div class="ac-bar"><label class="pill pill-soft ac-up">📄 Upload a list<input type="file" id="ac-file" accept=".csv,.txt,.xlsx,.xls" hidden></label><span class="meta" id="ac-count"></span></div>
+        <div class="ac-bar"><label class="pill pill-soft ac-up">Upload a list<input type="file" id="ac-file" accept=".csv,.txt,.xlsx,.xls" hidden></label><span class="meta" id="ac-count"></span></div>
         <label class="agree-box ac-ok"><input type="checkbox" id="ac-ok"> <span>I confirm that my school and the students’ parents have agreed to these students having Think Nest accounts.</span></label>
-        <button type="button" class="btn btn-red ac-go" id="ac-go">✨ Generate accounts</button>
+        <button type="button" class="btn btn-red ac-go" id="ac-go">Generate accounts</button>
       </section>
       <section class="panel ac-results" id="ac-results" hidden></section>
       <h2 class="dash-h">Students you’ve created</h2>
@@ -83,10 +83,10 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="supabase-config.js?v=172"></script>
   <script src="app.js?v=190"></script>
-  <script src="nav.js?v=202"></script>
+  <script src="nav.js?v=203"></script>
   <script src="notify.js?v=172" defer></script>
-  <script src="teacher.js?v=204"></script>
-  <script src="accounts.js?v=171"></script>
+  <script src="teacher.js?v=205"></script>
+  <script src="accounts.js?v=172"></script>
   <script>startStudentAccounts();</script>
   <script src="aichat.js?v=3" defer></script>
 </body>

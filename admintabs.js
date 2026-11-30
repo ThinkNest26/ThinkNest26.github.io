@@ -63,7 +63,7 @@
     const blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'thinknest-backup-' + new Date().toISOString().slice(0, 10) + '.json';
     document.body.appendChild(a); a.click(); a.remove();
-    btn.disabled = false; btn.textContent = '⬇ Download a backup';
+    btn.disabled = false; btn.textContent = 'Download a backup';
     const n = Object.values(out.tables).reduce((s, r) => s + r.length, 0);
     say(`Backup saved: ${n} records from ${Object.keys(out.tables).length} tables.` + (skipped.length ? ' Skipped: ' + skipped.join(', ') : ''));
   }

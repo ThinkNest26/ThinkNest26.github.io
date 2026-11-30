@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="style.css?v=182">
 <link rel="stylesheet" href="app.css?v=172">
 <link rel="stylesheet" href="rtl.css?v=171">
-<script src="i18n.js?v=204"></script>
+<script src="i18n.js?v=205"></script>
 </head>
 <body class="app loading">
 <aside class="side" id="side">
@@ -50,7 +50,7 @@
 <div class="bar-right"><span class="initials" id="me-initials-small" title="Your profile"></span></div>
 </header>
 <main class="dash admin-dash">
-<div class="page-head"><h1 class="title">Admin dashboard</h1><div class="adm-head-right"><span class="meta" id="adm-updated"></span><button type="button" class="btn btn-white outline" id="adm-backup">⬇ Download a backup</button></div></div>
+<div class="page-head"><h1 class="title">Admin dashboard</h1><div class="adm-head-right"><span class="meta" id="adm-updated"></span><button type="button" class="btn btn-white outline" id="adm-backup">Download a backup</button></div></div>
 <section class="stats">
 <div class="stat s1"><span class="stat-ic">👩‍🎓</span><div><b id="st-students">0</b><span>Students</span></div></div>
 <div class="stat s2"><span class="stat-ic">🧑‍🏫</span><div><b id="st-teachers">0</b><span>Teachers</span></div></div>
@@ -59,7 +59,7 @@
 <div class="stat s1"><span class="stat-ic">✅</span><div><b id="st-enrol">0</b><span>Course enrolments</span></div></div>
 <div class="stat stat-wait"><span class="stat-ic">🔔</span><div><b id="st-waiting">0</b><span>Waiting for you</span></div></div>
 </section>
-<section class="panel adm-today" id="adm-today"><h2 class="dash-h">☀️ Today</h2><div class="today-grid" id="today-grid"><p class="empty">Loading…</p></div></section>
+<section class="panel adm-today" id="adm-today"><h2 class="dash-h">Today</h2><div class="today-grid" id="today-grid"><p class="empty">Loading…</p></div></section>
 <div class="adm-tabs" role="tablist" aria-label="Admin sections">
 <button role="tab" id="tab-accounts" aria-controls="pane-accounts" aria-selected="false" data-tab="accounts"><span>👥</span>Accounts<i class="adm-badge" data-badge="accounts" hidden>0</i></button>
 <button role="tab" id="tab-hubs" aria-controls="pane-hubs" aria-selected="false" data-tab="hubs"><span>🏠</span>Hubs<i class="adm-badge" data-badge="hubs" hidden>0</i></button>
@@ -77,7 +77,7 @@
 <h2 class="dash-h">Approved teachers <span class="count" id="n-teachers">0</span></h2>
 <section class="approve-list" id="teachers"></section>
 <details class="panel declined-box"><summary>Declined or removed <span class="count" id="n-declined">0</span></summary><section class="approve-list" id="declined"></section></details>
-<h2 class="dash-h" id="data-requests">🗑️ Account deletion requests <span class="count" id="n-delreq">0</span></h2>
+<h2 class="dash-h" id="data-requests">Account deletion requests <span class="count" id="n-delreq">0</span></h2>
 <p class="hint">People asking for their account, or their child’s account, to be deleted. Check it’s really them (for example, reply to their email) before deleting.</p>
 <section class="approve-list" id="delreq-box"><p class="empty">Loading…</p></section>
 </section>
@@ -85,25 +85,25 @@
 <h2 class="dash-h" id="hub-requests">Hub requests <span class="count" id="n-hubreq">0</span></h2>
 <p class="hint">Teachers and parents asking to join Beyond the Bell or Beyond the School Run. You also get an email at thinknest2026@gmail.com.</p>
 <section class="approve-list" id="hubreq-box"><p class="empty">Loading…</p></section>
-<h2 class="dash-h" id="host-requests">🎤 Requests to host a workshop <span class="count" id="n-hostreq">0</span></h2>
+<h2 class="dash-h" id="host-requests">Requests to host a workshop <span class="count" id="n-hostreq">0</span></h2>
 <section class="approve-list" id="hostreq-box"><p class="empty">Loading…</p></section>
-<h2 class="dash-h" id="connect-admin">☕ Coffee &amp; Connections</h2>
+<h2 class="dash-h" id="connect-admin">Coffee &amp; Connections</h2>
 <p class="hint">Switch features on or off for both hubs, and keep an eye on group meetups. Flagged private messages appear under “Messages to check”.</p>
 <section class="panel" id="connect-admin-box"><p class="empty">Loading…</p></section>
 </section>
 <section class="adm-pane" id="pane-messages" role="tabpanel" aria-labelledby="tab-messages" hidden>
-<h2 class="dash-h" id="messages">✉️ Messages from the website <span class="count" id="n-contact">0</span></h2>
+<h2 class="dash-h" id="messages">Messages from the website <span class="count" id="n-contact">0</span></h2>
 <p class="hint">Everything sent through the Contact form. A copy is also emailed to thinknest2026@gmail.com.</p>
 <section class="approve-list" id="msgs-box"><p class="empty">Loading…</p></section>
-<h2 class="dash-h" id="email-admin">📧 Emails</h2>
+<h2 class="dash-h" id="email-admin">Emails</h2>
 <p class="hint">Emails sent automatically from thinknest2026@gmail.com for approvals, certificates and your alerts.</p>
 <section class="panel" id="email-admin-box"><p class="empty">Loading…</p></section>
 </section>
 <section class="adm-pane" id="pane-safety" role="tabpanel" aria-labelledby="tab-safety" hidden>
-<h2 class="dash-h">🛟 Safeguarding log <span class="count" id="n-sg">0</span></h2>
+<h2 class="dash-h">Safeguarding log <span class="count" id="n-sg">0</span></h2>
 <p class="hint">Concerns students raised with “Tell a trusted adult”, and messages flagged automatically for risky phrases. Add notes as you act, and close each one when it’s dealt with.</p>
 <section class="approve-list" id="sg-box"><p class="empty">Loading…</p></section>
-<h2 class="dash-h">✅ Teacher checks <span class="count" id="n-tchk">0</span></h2>
+<h2 class="dash-h">Teacher checks <span class="count" id="n-tchk">0</span></h2>
 <p class="hint">Documents teachers uploaded to get verified. Open each one, then mark the teacher as verified.</p>
 <section class="approve-list" id="tchk-box"><p class="empty">Loading…</p></section>
 <h2 class="dash-h">Reported community posts <span class="count" id="n-reports">0</span></h2>
@@ -141,14 +141,14 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="supabase-config.js?v=172"></script>
 <script src="app.js?v=190"></script>
-<script src="nav.js?v=202"></script>
+<script src="nav.js?v=203"></script>
 <script src="notify.js?v=172" defer></script>
-<script src="teacher.js?v=204"></script>
+<script src="teacher.js?v=205"></script>
 <script>startAdmin();</script>
-<script src="admintabs.js?v=172"></script>
+<script src="admintabs.js?v=173"></script>
 <script src="community.js?v=183"></script>
 <script src="chat.js?v=179"></script>
-  <script src="hostreq.js?v=1"></script>
+  <script src="hostreq.js?v=2"></script>
 <script>loadReports().then(loadGroupReports); loadMessageReview(); loadApprovalSetting(); loadWaitlists(); loadHubRequests(); loadNewAccounts(); loadContactMessages(); loadConnectAdmin(); loadEmailAdmin(); loadDeletionRequests(); loadSafeguarding(); loadTeacherChecks();
 setTimeout(function adminToday() {
   const n = id => Number((document.getElementById(id) || {}).textContent || 0);

@@ -45,21 +45,21 @@
     ],
     teacher: [
       { ic: '🏠', label: 'Today', href: 'teacher-dashboard.html' },
-      { ic: '🏫', label: 'My classes', items: [['teacher-classes.html', 'All my classes'], ['teacher-accounts.html', '👥 Student accounts']] },
-      { ic: '📘', label: 'My courses', items: [['teacher-courses.html', 'All my courses'], ['teacher-objectives.html', '🎯 Objectives & activities']] },
+      { ic: '🏫', label: 'My classes', items: [['teacher-classes.html', 'All my classes'], ['teacher-accounts.html', 'Student accounts']] },
+      { ic: '📘', label: 'My courses', items: [['teacher-courses.html', 'All my courses'], ['teacher-objectives.html', 'Objectives & activities']] },
       { ic: '📅', label: 'Calendar', href: 'teacher-my-calendar.html' },
       { ic: '💬', label: 'Messages', href: 'messages.html' },
       { ic: '👤', label: 'Me', href: 'teacher-me.html' }
     ],
     parent: [
       { ic: '🏠', label: 'My dashboard', href: 'parent-dashboard.html' },
-      { ic: '👧', label: 'My Children', dyn: 'kids', items: [['parent-dashboard.html#kids', 'All my children'], ['add-child.html', '➕ Add a child']] },
+      { ic: '👧', label: 'My Children', dyn: 'kids', items: [['parent-dashboard.html#kids', 'All my children'], ['add-child.html', 'Add a child']] },
       { ic: '🏡', label: 'Family wall', href: 'family-wall.html' },
       { ic: '📚', label: 'Classes for my children', href: 'parent-courses.html' },
       { ic: '💬', label: 'Messages', href: 'messages.html' },
       { ic: '📅', label: 'Family calendar', href: 'parent-calendar.html' },
       { ic: '📝', label: 'Reports', href: 'reports.html' },
-      { ic: '🌟', label: 'For me', items: [['parent-hub.html', '🎓 Parent workshops'], ['parent-hub.html#host', '🎤 Host a workshop'], ['parent-hub.html#hub-done', '🏅 My certificates'], ['parent-cafe.html', '☕ Parent Café'], ['parent-connect.html', '🤝 Parent Connections']] }
+      { ic: '🌟', label: 'For me', items: [['parent-hub.html', 'Parent workshops'], ['parent-hub.html#host', 'Host a workshop'], ['parent-hub.html#hub-done', 'My certificates'], ['parent-cafe.html', 'Parent Café'], ['parent-connect.html', 'Parent Connections']] }
     ]
   };
   MENUS.school_leader = [

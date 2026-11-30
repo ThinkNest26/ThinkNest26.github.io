@@ -2669,7 +2669,12 @@
     [/^Backup saved: (\d+) records from (\d+) tables\.(.*)$/, 'تم حفظ النسخة الاحتياطية: $1 سجلًا من $2 جدولًا.'],
     [/^Thank you, (.+)!$/, 'شكرًا لك، $1!'], [/^Share an idea, a question or a win, (.+?)…$/, 'شارك فكرة أو سؤالًا أو إنجازًا يا $1…'], [/^(\d+) register(s)? still to take$/, 'سجلات حضور متبقية: $1'], [/^Today, (.+)$/, 'اليوم، $1']
   ];
-  function lookup(k) { if (AR[k]) return AR[k]; for (const [re, out] of RULES) if (re.test(k)) return k.replace(re, out); return null; }
+  // pages without decorative emojis still find their translation (the emoji is ignored when matching)
+  const EMO = /^(?:(?:[\u{1F300}-\u{1FAFF}✅⭐✏✉✨❤❌⏰-⏺☀☎](?:️|‍[\u{1F300}-\u{1FAFF}♀♂]️?)*)\s*)+|(?:\s*[\u{1F300}-\u{1FAFF}✅⭐✨](?:️)?)+$/gu;
+  const unEmo = t => t.replace(EMO, '').trim();
+  let AR2 = null;
+  function plainAR(k) { if (!AR2) { AR2 = {}; for (const key in AR) { const p = unEmo(key); if (p && !(p in AR2)) AR2[p] = unEmo(AR[key]); } } return AR2[k] || null; }
+  function lookup(k) { if (AR[k]) return AR[k]; const pk = plainAR(k); if (pk) return pk; for (const [re, out] of RULES) if (re.test(k)) return k.replace(re, out); return null; }
   // dates and times in Arabic (numbers stay 0–9, as on most UAE school websites)
   if (lang === 'ar') {
     const AR_LOC = 'ar-AE-u-nu-latn';

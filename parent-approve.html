@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="style.css?v=182">
   <link rel="stylesheet" href="app.css?v=172">
   <link rel="stylesheet" href="rtl.css?v=171">
-  <script src="i18n.js?v=204"></script>
+  <script src="i18n.js?v=205"></script>
 </head>
 <body class="auth">
   <header class="app-top">
@@ -57,7 +57,7 @@
       const r = data && data[0];
       if (error || !r) { box.innerHTML = '<p class="auth-sub">This link has expired or isn’t valid. Questions? <a href="contact.html">Contact us</a>.</p>'; return; }
       if (r.status !== 'parent') {
-        const done = { teacher: '✅ You’ve agreed. The teacher will confirm the place soon.', approved: '✅ The place is confirmed. Thank you!', declined: 'You said no to this course, so it won’t go ahead.', cancelled: 'This request was cancelled.' }[r.status] || 'This request has already been answered.';
+        const done = { teacher: 'You’ve agreed. The teacher will confirm the place soon.', approved: 'The place is confirmed. Thank you!', declined: 'You said no to this course, so it won’t go ahead.', cancelled: 'This request was cancelled.' }[r.status] || 'This request has already been answered.';
         box.innerHTML = `<div class="note big-note">${done}</div>`; return;
       }
       const day = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -66,12 +66,12 @@
         ${r.description ? `<p class="meta">${E(r.description.slice(0, 400))}${r.description.length > 400 ? '…' : ''}</p>` : ''}
         <p class="meta"><a href="course-details.html?id=${r.course_id}" target="_blank" rel="noopener">See all the course details and the teacher’s profile ↗</a> (you may need to log in)</p>
         <p class="form-error" id="pc-err" role="alert" hidden></p>
-        <button class="btn btn-red auth-btn" id="pc-yes">✅ I agree</button>
+        <button class="btn btn-red auth-btn" id="pc-yes">I agree</button>
         <p class="switch"><button type="button" class="link-btn" id="pc-no">No, I don’t agree</button></p>`;
       const decide = async ok => {
         const { error: er } = await db.rpc('decide_parent_request', { tok, ok });
         if (er) { const pe = document.getElementById('pc-err'); pe.textContent = 'Sorry, that didn’t work. Please try again in a minute.'; pe.hidden = false; return; }
-        box.innerHTML = ok ? `<div class="note big-note">✅ <b>Thank you!</b> The teacher will now confirm ${E(r.child_name)}’s place, and you’ll both be told.</div>
+        box.innerHTML = ok ? `<div class="note big-note"><b>Thank you!</b> The teacher will now confirm ${E(r.child_name)}’s place, and you’ll both be told.</div>
              <p class="auth-sub">Want to follow your child’s progress? <a href="parent-signup.html">Create a free parent account</a>.</p>`
           : `<div class="note big-note">Thank you for letting us know. ${E(r.child_name)} won’t join this course.</div>`;
       };

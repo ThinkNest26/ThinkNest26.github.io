@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="style.css?v=182">
   <link rel="stylesheet" href="app.css?v=172">
   <link rel="stylesheet" href="rtl.css?v=171">
-  <script src="i18n.js?v=204"></script>
+  <script src="i18n.js?v=205"></script>
 </head>
 <body class="app loading">
   <aside class="side" id="side">
@@ -52,13 +52,13 @@
       <section class="panel course-hero" id="hero"><p class="empty">Loading…</p></section>
       <div class="tabs" role="tablist">
         <button role="tab" aria-selected="true" data-tab="t-lessons">Lessons</button>
-        <button role="tab" aria-selected="false" data-tab="t-groups">👥 Groups</button>
-        <button role="tab" aria-selected="false" data-tab="t-reqs">📝 Registrations <span class="count" id="reqs-n" hidden></span></button>
+        <button role="tab" aria-selected="false" data-tab="t-groups">Groups</button>
+        <button role="tab" aria-selected="false" data-tab="t-reqs">Registrations <span class="count" id="reqs-n" hidden></span></button>
         <button role="tab" aria-selected="false" data-tab="t-students">Students</button>
         <button role="tab" aria-selected="false" data-tab="t-recs">Recordings</button>
-        <button role="tab" aria-selected="false" data-tab="t-att" hidden>📋 Attendance</button>
-        <button role="tab" aria-selected="false" data-tab="t-sgroups">🧩 Study groups</button>
-        <button role="tab" aria-selected="false" data-tab="t-reports">📝 Reports</button>
+        <button role="tab" aria-selected="false" data-tab="t-att" hidden>Attendance</button>
+        <button role="tab" aria-selected="false" data-tab="t-sgroups">Study groups</button>
+        <button role="tab" aria-selected="false" data-tab="t-reports">Reports</button>
       </div>
       <section id="t-lessons" class="tab-panel">
         <div class="lesson-list" id="lessons"></div>
@@ -111,7 +111,7 @@
           <input type="hidden" name="subject"><input type="hidden" name="curriculum"><input type="hidden" name="grade">
           <input type="hidden" name="audience" value="students"><input type="hidden" name="category" value="Think Paths"><input type="hidden" name="level" value="All levels">
           <div class="cf-step"><span class="cf-num">✓</span><b>Who is this course for?</b></div>
-          <div class="cur-grades cf-aud" data-cf="audience"><button type="button" class="chip on" data-v="students">🎒 Students</button><button type="button" class="chip" data-v="teachers">👩‍🏫 Teachers</button><button type="button" class="chip" data-v="parents">👪 Parents</button></div>
+          <div class="cur-grades cf-aud" data-cf="audience"><button type="button" class="chip on" data-v="students">Students</button><button type="button" class="chip" data-v="teachers">Teachers</button><button type="button" class="chip" data-v="parents">Parents</button></div>
           <div class="cf-hub" hidden><div class="cf-step"><span class="cf-num">1</span><b>Hub topic</b></div><div class="cf-hubtopics" data-cf="hubtopic"></div></div>
           <div class="cf-school"><div class="cf-step"><span class="cf-num">1</span><b>Subject</b> <span class="meta cf-opt" hidden>(optional)</span></div>
           <div class="cf-subjects" data-cf="subject">
@@ -166,15 +166,15 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="supabase-config.js?v=172"></script>
   <script src="app.js?v=190"></script>
-  <script src="nav.js?v=202"></script>
+  <script src="nav.js?v=203"></script>
   <script src="notify.js?v=172" defer></script>
-  <script src="objpicker.js?v=171"></script>
+  <script src="objpicker.js?v=172"></script>
   <script src="lessons.js?v=171"></script>
   <script src="materials.js?v=183"></script>
   <script src="hubs.js?v=179"></script>
   <script src="courseform.js?v=172"></script>
   <script src="attendance.js?v=185"></script>
-  <script src="teacher.js?v=204"></script>
+  <script src="teacher.js?v=205"></script>
   <script>startTeacherCourse();</script>
   <script src="aichat.js?v=3" defer></script>
 </body>
