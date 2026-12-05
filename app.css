@@ -2238,3 +2238,14 @@ body.app.guest { grid-template-columns: 1fr; display: block; }
 .learn .row.tc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; justify-content: stretch; }
 .learn .row.tc-actions .pill { width: 100%; text-align: center; white-space: nowrap; padding: 9px 10px; text-decoration: none; }
 .learn .row.tc-actions .pill:only-child, .learn .row.tc-actions .pill:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Founders: four founders - 2 by 2 on tablets, all four on one line on wide screens */
+@media (min-width: 641px) and (max-width: 1199px) {
+  .fd-grid.count-4, .fd-grid:has(> .fd-card:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 420px)) !important; }
+}
+@media (min-width: 1200px) {
+  .fd-main .cur-wrap { max-width: 1280px; }
+  .fd-grid.count-4, .fd-grid:has(> .fd-card:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; max-width: 1280px; margin-left: auto; margin-right: auto; }
+  .fd-grid.count-4 .fd-card { padding: 28px 20px 26px !important; }
+}
+.fd-add { justify-self: start; cursor: pointer; }
