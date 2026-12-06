@@ -76,7 +76,7 @@ form.addEventListener('submit', async e => {
   btn.disabled = false; btn.textContent = 'Submit your application';
   if (error) {
     if (/attachment/.test(error.message || '')) { delete msg.attachment; ({ error } = await db.from('contact_messages').insert(msg)); }
-    if (error) return aSay('Sorry, your application couldn’t be sent just now. Please try again in a minute, or email your CV to thinknest2026@gmail.com.');
+    if (error) return aSay('Sorry, your application couldn’t be sent just now. Please try again in a minute, or email your CV to info@thinknesthub.com.');
   }
   form.reset(); document.getElementById('file-name').textContent = 'Choose a PDF or Word file';
   form.hidden = true; document.getElementById('thanks').hidden = false;
