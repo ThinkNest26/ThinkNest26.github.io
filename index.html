@@ -42,7 +42,6 @@
           <li class="nav-drop"><button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="dd-about">About <span aria-hidden="true">▾</span></button>
             <ul class="nav-dd" id="dd-about">
               <li><a href="#about">About Think Nest</a></li>
-              <li><a href="about.html">Our founders</a></li>
               <li><a href="careers.html">Careers</a></li>
               <li><a href="contact.html">Contact us</a></li>
             </ul></li>
@@ -110,7 +109,6 @@
             <p><strong>Safe by design, not by chance.</strong>Every account is personally reviewed, and adults can never message children privately.</p>
           </li>
         </ul>
-        <a class="about-more" href="about.html">Meet the people behind Think Nest <span aria-hidden="true">→</span></a>
       </div>
       <div class="about-image">
         <img src="images/tn-about-collage.webp" alt="Students, a parent and a teacher learning together">
@@ -201,13 +199,6 @@
       </div>
     </section>
 
-    <!-- ============ MEET THE FOUNDERS ============ -->
-    <section id="founders" class="founders container" hidden>
-      <h2 class="title title-center">Meet the founders</h2>
-      <p class="subtitle" id="home-fd-story">The people behind Think Nest</p>
-      <div class="fd-grid" id="home-fd"></div>
-      <p class="fd-more"><a href="about.html" class="btn btn-white outline">Read our full story</a></p>
-    </section>
 
     <!-- ============ CALL TO ACTION ============ -->
     <section class="container">
@@ -230,7 +221,6 @@
           <li><a href="#about">About Us</a></li>
           <li><a href="#paths">Think Paths</a></li>
           <li><a href="#courses">Plot Twist</a></li>
-          <li><a href="about.html">Meet the founders</a></li>
           <li><a href="curriculum.html">Curriculum guide</a></li>
           <li><a href="revision.html">Revision Hub</a></li>
           <li><a href="careers.html">Careers</a></li>
@@ -259,7 +249,6 @@
   <script src="app.js?v=190"></script>
   <script src="curriculum.js?v=171"></script>
   <script src="paths.js?v=183"></script>
-  <script src="founders.js?v=172"></script>
   <script src="hubs.js?v=179"></script>
   <script src="plottwist.js?v=171"></script>
   <script>
@@ -275,17 +264,6 @@
   </script>
   <script>
     try { if (typeof initPaths === 'function') initPaths(); } catch (e) { console.error(e); }
-    try {
-      const sec = document.getElementById('founders');
-      if (typeof loadFounders !== 'function') sec.hidden = true;
-      else loadFounders().then(v => {
-        const people = v && (v.people || []).filter(p => p.name && p.name !== 'Founder name');
-        if (!people || !people.length) { sec.hidden = true; return; }
-        sec.hidden = false;
-        if (v.story) document.getElementById('home-fd-story').textContent = v.story.length > 220 ? v.story.slice(0, 217) + '…' : v.story;
-        const g = document.getElementById('home-fd'); g.className = 'fd-grid count-' + people.length; g.innerHTML = people.map(founderCard).join('');
-      }).catch(() => { sec.hidden = true; });
-    } catch (e) { console.error(e); }
   </script>
   <script src="aichat.js?v=3" defer></script>
 </body>

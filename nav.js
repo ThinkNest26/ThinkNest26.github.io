@@ -141,7 +141,7 @@
     { ic: '📣', label: 'Announcements', href: 'announcements.html', an: 1 },
     { ic: '📝', label: 'Reports', href: 'reports.html' }
   ];
-  MENUS.admin = [{ ic: '🛡️', label: 'Admin', items: [['admin.html', 'Admin dashboard'], ['admin-curriculum.html', 'Curriculum editor'], ['admin-founders.html', 'Founders page']] }].concat(MENUS.teacher);
+  MENUS.admin = [{ ic: '🛡️', label: 'Admin', items: [['admin.html', 'Admin dashboard'], ['admin-curriculum.html', 'Curriculum editor']] }].concat(MENUS.teacher);
   const SETTINGS = { student: 'settings.html', teacher: 'teacher-settings.html', admin: 'teacher-settings.html', parent: 'parent-settings.html', school_leader: 'teacher-settings.html', school_teacher: 'teacher-settings.html', school_student: 'settings.html', school_parent: 'parent-settings.html' };
   // pages that aren't in the menu, and which menu item they belong to
   const ALIAS = { 'teacher-settings.html': 'teacher-me.html', 'teacher-hub.html': 'teacher-me.html', 'teacher-resources.html': 'teacher-me.html', 'teacher-cafe.html': 'teacher-me.html', 'teacher-connect.html': 'teacher-me.html', 'teacher-calendar.html': 'teacher-my-calendar.html', 'teacher-requests.html': 'teacher-my-calendar.html', 'teacher-attendance.html': 'teacher-classes.html', 'teacher-insights.html': 'teacher-classes.html', 'teacher-certificates.html': 'teacher-classes.html', 'course-details.html': 'all-courses.html', 'teacher-profile.html': 'all-courses.html', 'course.html': 'my-courses.html', 'teacher-course.html': 'teacher-courses.html', 'group.html': 'groups.html', 'child.html': 'parent-dashboard.html' };
