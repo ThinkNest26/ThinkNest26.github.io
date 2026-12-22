@@ -58,7 +58,7 @@
 .path-wrap details.also { background: #FAFBFE; border: 1px solid #ECEEF6; border-radius: 12px; padding: 10px 16px; }
 .path-wrap details.also .cur-sub { border: 0; padding: 6px 0; background: none; }
 .path-wrap a { color: #3E4B94; }
-.path-wrap a.btn-red { color: #fff; } .path-wrap a.btn-white { color: #F27A6F; }
+.path-wrap a.btn-red { color: #fff; } .path-wrap a.btn-white { color: #C9443F; }
 .path-wrap .obj-sub h5 { color: #3E4B94; margin: 10px 0 4px; font-size: .92rem; }
 /* ===== Home page top menu: tidy and balanced ===== */
 .nav-logo { flex: none; }
