@@ -21,7 +21,7 @@
   const save = () => { try { sessionStorage.setItem('tn_ai_chat', JSON.stringify(hist.slice(-20))); } catch (_) {} };
 
   const css = `
-  .tn-ai-btn{position:fixed;inset-inline-end:18px;bottom:18px;z-index:60;border:0;border-radius:30px;background:#FA7571;color:#fff;font:inherit;font-weight:800;padding:7px 18px 7px 8px;box-shadow:0 8px 24px rgba(30,35,82,.3);cursor:pointer;display:flex;gap:8px;align-items:center}
+  .tn-ai-btn{position:fixed;inset-inline-end:18px;bottom:18px;z-index:60;border:0;border-radius:30px;background:#C9443F;color:#fff;font:inherit;font-weight:800;padding:7px 18px 7px 8px;box-shadow:0 8px 24px rgba(30,35,82,.3);cursor:pointer;display:flex;gap:8px;align-items:center}
   .tn-ai-btn:hover{background:#e8605c}.tn-ai-btn:focus-visible{outline:3px solid #3E4B94;outline-offset:2px}
   .tn-ai-box{position:fixed;inset-inline-end:18px;bottom:18px;z-index:61;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 36px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(30,35,82,.35);display:flex;flex-direction:column;overflow:hidden;font-family:Raleway,system-ui,sans-serif}
   .tn-ai-box[hidden],.tn-ai-btn[hidden]{display:none}
@@ -35,7 +35,7 @@
   .tn-ai-ex{display:flex;flex-wrap:wrap;gap:6px}.tn-ai-ex button{border:1px solid #C9CDE6;background:#fff;color:#3E4B94;border-radius:20px;padding:6px 10px;font:inherit;font-size:.82rem;cursor:pointer}
   .tn-ai-form{display:flex;gap:8px;padding:10px;border-top:1px solid #E3E6F0}
   .tn-ai-form input{flex:1;min-width:0;border:1px solid #D6D9E2;border-radius:12px;padding:10px 12px;font:inherit}
-  .tn-ai-form button{border:0;background:#FA7571;color:#fff;border-radius:12px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
+  .tn-ai-form button{border:0;background:#C9443F;color:#fff;border-radius:12px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
   .tn-ai-form button:disabled{opacity:.6}
   .tn-ai-note{font-size:.72rem;color:#696984;padding:0 12px 10px;margin:0}.tn-ai-note a{color:#3E4B94}
   @media print{.tn-ai-btn,.tn-ai-box{display:none!important}}
