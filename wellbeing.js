@@ -81,7 +81,7 @@ async function startWellbeing() {
             <div>${a.talk ? '<span class="wb-flag talk">🙋 Would like to talk</span>' : ''}${a.lows >= 2 ? `<span class="wb-flag low">😟 Low ${a.lows} times this week</span>` : ''}${(a.tags || []).map(t => `<span class="wb-flag">${WB_E(tagName(t))}</span>`).join('')}</div>
             ${a.note ? `<p class="wb-note">“${WB_E(a.note)}”</p>` : ''}</div>
           <div class="wb-f"><input type="text" maxlength="300" placeholder="What did you do? (optional)"><button type="button" class="pill pill-soft" data-f>✓ Followed up</button></div></article>`).join('')
-          : '<p class="meta">No one needs a check-in right now. 🌈</p>'}
+          : '<p class="meta">No one needs a check-in right now.</p>'}
         ${(d.followed || []).length ? `<details class="wb-done-list"><summary>✓ Followed up in the last 2 weeks (${d.followed.length})</summary>${d.followed.map(f => `<p><b>${WB_E(f.name)}</b> <small class="meta">by ${WB_E(f.by || '')} · ${new Date(f.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</small>${f.note ? ` · ${WB_E(f.note)}` : ''}</p>`).join('')}</details>` : ''}</section>
       <section class="panel sc-chart-panel"><h2>📈 The last 4 weeks</h2>${chart}</section>
         <section class="panel wb-classes"><h2>🏫 Classes this week</h2>${C.length ? `<div class="in-scroll"><table class="ac-table"><thead><tr><th>Class</th><th>Average mood</th><th>Check-ins</th></tr></thead><tbody>

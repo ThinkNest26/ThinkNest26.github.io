@@ -2003,7 +2003,7 @@
 "Average mood": "متوسط المزاج",
 "Check-ins": "المشاركات",
 "All my students": "جميع طلابي",
-"No one needs a check-in right now. 🌈": "لا أحد يحتاج إلى متابعة الآن. 🌈",
+"No one needs a check-in right now.": "لا أحد يحتاج إلى متابعة الآن.",
 "📂 Evidence": "📂 الأدلة",
 "Evidence": "الأدلة",
 "📂 Inspection evidence packs": "📂 حزم أدلة الرقابة المدرسية",
